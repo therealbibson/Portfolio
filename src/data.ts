@@ -12,6 +12,7 @@ export const PERSONAL_INFO = {
   bio: "I build responsive web applications, reliable backend systems, and cross-platform mobile apps. I focus on clean code, intuitive user experience, and practical AI implementations.",
   summary: "Full-Stack Developer with 3+ years of experience building responsive web frontends, scalable REST APIs, and cross-platform mobile apps. Proficient in TypeScript, React, Next.js, Node.js, and React Native with practical experience integrating LLM APIs into production applications.",
   email: "uabeeb3@gmail.com",
+  location: "Lagos, Nigeria (Remote Worldwide)",
   github: "https://github.com/therealbibson",
   linkedin: "https://linkedin.com/in/usman-abeeb-9a998a279",
   twitter: "https://x.com/theRealBibson",

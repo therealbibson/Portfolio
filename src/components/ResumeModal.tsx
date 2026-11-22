@@ -1,4 +1,4 @@
-import { X, Printer, Mail, Github, Linkedin } from 'lucide-react';
+import { X, Printer, Mail, MapPin, Github, Linkedin } from 'lucide-react';
 import { PERSONAL_INFO, SKILL_CATEGORIES, PROJECTS, TIMELINE } from '../data';
 
 interface ResumeModalProps {
@@ -79,6 +79,10 @@ export default function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
                   <Linkedin size={11} className="text-primary-blue" />
                   <span>LinkedIn</span>
                 </a>
+                <span className="flex items-center gap-1">
+                  <MapPin size={11} className="text-primary-blue" />
+                  <span>{PERSONAL_INFO.location}</span>
+                </span>
               </div>
             </div>
 
