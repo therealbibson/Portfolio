@@ -55,10 +55,6 @@ export default function About() {
 
           <div className="grid grid-cols-2 gap-4 pt-6 border-t border-stone-200 text-xs sm:text-sm">
             <div>
-              <span className="font-mono text-stone-600 uppercase block mb-1">Location</span>
-              <span className="font-medium text-text-white">{PERSONAL_INFO.location}</span>
-            </div>
-            <div>
               <span className="font-mono text-stone-600 uppercase block mb-1">Email</span>
               <a href={`mailto:${PERSONAL_INFO.email}`} className="font-medium text-primary-blue hover:underline">
                 {PERSONAL_INFO.email}
