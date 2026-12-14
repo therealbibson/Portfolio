@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1350" height="607" viewBox="0 0 1350 607" role="img" aria-label="Centric Labs">
+  <rect width="1350" height="607" fill="#F6F7F9"/>
+  <!-- Concentric rings logo -->
+  <g fill="none" stroke="#1C2733" stroke-width="6">
+    <circle cx="675" cy="185" r="95"/>
+    <circle cx="675" cy="185" r="71"/>
+    <circle cx="675" cy="185" r="46"/>
+  </g>
+  <circle cx="675" cy="185" r="16" fill="#9C6B23"/>
+  <!-- Name -->
+  <text x="675" y="415" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="118" fill="#1C2733" xml:space="preserve"><tspan font-weight="700">Centric</tspan><tspan font-weight="400"> Labs</tspan></text>
+  <!-- Copper rule -->
+  <rect x="600" y="448" width="150" height="5" fill="#9C6B23"/>
+  <!-- Brand row -->
+  <text x="675" y="532" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="34" letter-spacing="3" fill="#1C2733">Apple &#183; Samsung &#183; Tecno &#183; Infinix &#183; HP &#183; Dell &#183; Lenovo</text>
+</svg>

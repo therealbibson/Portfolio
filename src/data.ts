@@ -1,5 +1,6 @@
 import { Project, SkillCategory, Service, TimelineItem } from './types';
 import DigitalPearlsImg from './assets/images/digitalpearlsimg.png';
+import CentricLabsImg from './assets/images/centriclabsimg.svg';
 import SafeBiteImg from './assets/images/safebiteimg.png';
 import HustlrImg from './assets/images/hustlrimg.png';
 import SpendwiseApp from './assets/images/spendwiseapp.jpg';
@@ -126,6 +127,21 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
 ];
 
 export const PROJECTS: Project[] = [
+  {
+    id: "Centric Labs",
+    title: "Centric Labs - Company Website & Online Store",
+    description: "A full company website and online store for phones, laptops and gadgets — with payments, orders, stock and a complete admin dashboard.",
+    category: "Webapp",
+    techStack: ["Next.js", "TypeScript", "Node.js", "Express.js", "MongoDB", "Tailwind CSS"],
+    github: "https://github.com/therealbibson/CentricLabs",
+    projectUrl: "https://centric-labs-frontend.vercel.app/",
+    image: CentricLabsImg,
+    details: [
+      "Built a combined company website and ecommerce store (Home, Shop, Services, About, Contact) with a mobile-app experience on phones and a full website layout on desktop.",
+      "Implemented checkout with Paystack, Flutterwave, bank transfer and pay-on-delivery, plus customer accounts, saved addresses, order tracking and stock management that stays accurate under poor network conditions.",
+      "Built a complete admin dashboard for products, orders, customers and site settings, with role-based access (customer, admin, super admin) and JWT authentication."
+    ]
+  },
   {
     id: "Digital Pearls",
     title: "Digital Pearls - Technology Advisory",
