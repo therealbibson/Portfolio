@@ -55,6 +55,8 @@ export default function Hero({ onOpenContact, onOpenResume }: HeroProps) {
           <img
             src={avatarImg}
             alt={PERSONAL_INFO.name}
+            fetchPriority="high"
+            decoding="async"
             referrerPolicy="no-referrer"
             className="w-full h-full object-cover object-top"
           />

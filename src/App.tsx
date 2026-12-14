@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, lazy, Suspense } from 'react';
 import Header from './components/Header';
 import Hero from './components/Hero';
 import About from './components/About';
@@ -9,7 +9,7 @@ import Projects from './components/Projects';
 // import Timeline from './components/Timeline';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
-import ResumeModal from './components/ResumeModal';
+const ResumeModal = lazy(() => import('./components/ResumeModal'));
 
 export default function App() {
   const [isResumeOpen, setIsResumeOpen] = useState(false);
@@ -42,7 +42,11 @@ export default function App() {
         <Contact />
       </main>
       <Footer />
-      <ResumeModal isOpen={isResumeOpen} onClose={handleCloseResume} />
+      {isResumeOpen && (
+        <Suspense fallback={null}>
+          <ResumeModal isOpen={isResumeOpen} onClose={handleCloseResume} />
+        </Suspense>
+      )}
     </div>
   );
 }
