@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1350" height="607" viewBox="0 0 1350 607">
+  <rect width="1350" height="607" fill="#ffffff"/>
+  <circle cx="1240" cy="-60" r="260" fill="#06955e" opacity="0.07"/>
+  <circle cx="60" cy="660" r="280" fill="#334155" opacity="0.05"/>
+  <circle cx="1180" cy="540" r="90" fill="#06955e" opacity="0.06"/>
+
+  <!-- bridge arc mark -->
+  <g fill="none" stroke="#06955e" stroke-width="14" stroke-linecap="round">
+    <path d="M 575 168 A 105 105 0 0 1 775 168"/>
+  </g>
+  <circle cx="575" cy="168" r="15" fill="#334155"/>
+  <circle cx="775" cy="168" r="15" fill="#06955e"/>
+
+  <!-- wordmark -->
+  <text x="675" y="300" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="112" font-weight="bold" letter-spacing="-1"><tspan fill="#06955e">Pay</tspan><tspan fill="#334155">Bridge</tspan></text>
+
+  <!-- tagline -->
+  <text x="675" y="362" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="36" fill="#64748b">Pay suppliers in their local stablecoin</text>
+
+  <!-- corridor pills -->
+  <g font-family="Arial, Helvetica, sans-serif" font-size="36" font-weight="bold">
+    <rect x="370" y="412" width="230" height="76" rx="38" fill="#06955e"/>
+    <text x="485" y="462" text-anchor="middle" fill="#ffffff">USDT</text>
+
+    <line x1="628" y1="450" x2="706" y2="450" stroke="#94a3b8" stroke-width="6" stroke-linecap="round"/>
+    <path d="M 692 434 L 716 450 L 692 466" fill="none" stroke="#94a3b8" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <rect x="750" y="412" width="230" height="76" rx="38" fill="#ffffff" stroke="#06955e" stroke-width="4"/>
+    <text x="865" y="462" text-anchor="middle" fill="#334155">cNGN</text>
+  </g>
+</svg>

@@ -1,6 +1,7 @@
 import { Project, SkillCategory, Service, TimelineItem } from './types';
 import DigitalPearlsImg from './assets/images/digitalpearlsimg.png';
 import CentricLabsImg from './assets/images/centriclabsimg.svg';
+import PayBridgeImg from './assets/images/paybridgeimg.svg';
 import SafeBiteImg from './assets/images/safebiteimg.png';
 import HustlrImg from './assets/images/hustlrimg.png';
 import SpendwiseApp from './assets/images/spendwiseapp.jpg';
@@ -185,6 +186,21 @@ export const PROJECTS: Project[] = [
       "Created a food ordering experience with restaurant browsing, item selection, and checkout flows optimized for quick, mobile-first transactions.",
       "Built a responsive interface that surfaces menu items, delivery context, and customer-friendly interactions for a modern local delivery brand.",
       "Integrated the frontend and backend into a cohesive delivery workflow with scalable API routes and data handling for menus, orders, and customer sessions."
+    ]
+  },
+  {
+    id: "PayBridge",
+    title: "PayBridge - Stablecoin Supplier Payments",
+    description: "Pay overseas suppliers in their local stablecoin. Connect your wallet, get a live FX quote, and settle in seconds on Celo — fully non-custodial.",
+    category: "Webapp",
+    techStack: ["Next.js", "TypeScript", "Tailwind CSS", "Celo", "wagmi", "viem"],
+    github: "https://github.com/therealbibson/supplier-pay-agent",
+    projectUrl: "https://paybridge-iota.vercel.app/",
+    image: PayBridgeImg,
+    details: [
+      "Built a non-custodial payment app on Celo mainnet: connecting a wallet shares only the public address, approvals are exact-amount only, and funds move directly from the payer's wallet to the supplier.",
+      "Integrated Textile FX quotes so users can pay across seven stablecoins (USDT, cNGN, IDRX, wBRL, wARS, wMXN, wCOP) with live rates, firm-quote error handling, and direct same-coin transfers with no swap fee.",
+      "Designed a MiniPay-style wallet interface with send, receive, swap and live on-chain transaction history, plus an attribution tag on every transaction for traceable usage."
     ]
   },
   {
