@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1350" height="607" viewBox="0 0 1350 607">
+  <rect width="1350" height="607" fill="#fff7ed"/>
+  <circle cx="1240" cy="-60" r="260" fill="#ea580c" opacity="0.08"/>
+  <circle cx="60" cy="660" r="280" fill="#92400e" opacity="0.05"/>
+  <circle cx="1180" cy="540" r="90" fill="#ea580c" opacity="0.07"/>
+
+  <!-- cloche motif -->
+  <g fill="none" stroke="#ea580c" stroke-width="13" stroke-linecap="round">
+    <path d="M 560 210 A 115 115 0 0 1 790 210"/>
+    <line x1="520" y1="238" x2="830" y2="238"/>
+  </g>
+  <circle cx="675" cy="82" r="14" fill="#92400e"/>
+  <!-- steam -->
+  <g fill="none" stroke="#f59e0b" stroke-width="9" stroke-linecap="round" opacity="0.85">
+    <path d="M 612 128 q 14 -18 0 -36 q -14 -18 0 -36"/>
+    <path d="M 738 128 q 14 -18 0 -36 q -14 -18 0 -36"/>
+  </g>
+
+  <!-- wordmark -->
+  <text x="675" y="356" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="112" font-weight="bold" letter-spacing="-1"><tspan fill="#ea580c">Recipe</tspan><tspan fill="#44403c"> Finder</tspan></text>
+
+  <!-- tagline -->
+  <text x="675" y="420" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="36" fill="#78716c">What can I cook with what I have?</text>
+
+  <!-- pills -->
+  <g font-family="Arial, Helvetica, sans-serif" font-size="32" font-weight="bold">
+    <rect x="380" y="462" width="240" height="70" rx="35" fill="#ea580c"/>
+    <text x="500" y="508" text-anchor="middle" fill="#ffffff">3 recipes</text>
+
+    <rect x="650" y="462" width="320" height="70" rx="35" fill="#ffffff" stroke="#ea580c" stroke-width="4"/>
+    <text x="810" y="508" text-anchor="middle" fill="#44403c">have vs need</text>
+  </g>
+</svg>

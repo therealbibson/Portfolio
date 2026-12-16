@@ -6,6 +6,8 @@ import SafeBiteImg from './assets/images/safebiteimg.png';
 import HustlrImg from './assets/images/hustlrimg.png';
 import SpendwiseApp from './assets/images/spendwiseapp.jpg';
 import ReviewbotImg from './assets/images/reviewbotimg.png';
+import CoverLetterTailorImg from './assets/images/coverlettertailorimg.svg';
+import RecipeFinderImg from './assets/images/recipefinderimg.svg';
 
 export const PERSONAL_INFO = {
   name: "Usman Abeeb",
@@ -231,6 +233,36 @@ export const PROJECTS: Project[] = [
       "Developed a Celo-focused review platform for evaluating AI agent outputs with structured evidence, reasoning checks, and user trust signals.",
       "Built review workflows that compare outputs, highlight risks, and present findings in a clear, audit-friendly interface for both developers and stakeholders.",
       "Created a polished frontend experience with actionable reporting, markdown-based result rendering, and a strong emphasis on transparent AI evaluation."
+    ]
+  },
+  {
+    id: "AI Cover Letter Tailor",
+    title: "AI Cover Letter Tailor",
+    description: "Paste a job description and your CV, get a tailored cover letter in seconds — with copy, download and print built in.",
+    category: "AI",
+    techStack: ["Next.js", "TypeScript", "Tailwind CSS", "Gemini API"],
+    github: "https://github.com/therealbibson/cover-letter-tailor",
+    projectUrl: "https://cover-letter-tailor.vercel.app/",
+    image: CoverLetterTailorImg,
+    details: [
+      "Built a dead-simple one-page tool: job description plus CV in, tailored cover letter out, with tone controls and one-click copy, download and print.",
+      "Integrated Gemini with automatic model fallbacks so generation keeps working even when a model is unavailable.",
+      "Added CV upload with text extraction for PDF, DOCX, TXT and Markdown files, with no sign-up or database needed."
+    ]
+  },
+  {
+    id: "Recipe Finder",
+    title: "Recipe Finder",
+    description: "Tell it what ingredients you have and it returns three recipes you can actually cook, with have-vs-need lists and clear steps.",
+    category: "AI",
+    techStack: ["Next.js", "TypeScript", "Tailwind CSS", "Gemini API", "Groq"],
+    github: "https://github.com/therealbibson/recipe-finder",
+    projectUrl: "https://recipe-finder-ten-weld.vercel.app/",
+    image: RecipeFinderImg,
+    details: [
+      "Built a one-page cooking assistant that turns the ingredients you have into exactly three recipes, split into what you have and what you still need.",
+      "Engineered a provider fallback chain (Gemini, then Groq, then a built-in recipe library) so a valid request never returns an error.",
+      "Added servings, max-time, diet and cuisine controls with copy and print support, no account required."
     ]
   },
 ];
