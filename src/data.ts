@@ -1,11 +1,11 @@
 import { Project, SkillCategory, Service, TimelineItem } from './types';
-import DigitalPearlsImg from './assets/images/digitalpearlsimg.png';
+import DigitalPearlsImg from './assets/images/digitalpearlsimg.jpg';
 import CentricLabsImg from './assets/images/centriclabsimg.svg';
 import PayBridgeImg from './assets/images/paybridgeimg.svg';
-import SafeBiteImg from './assets/images/safebiteimg.png';
-import HustlrImg from './assets/images/hustlrimg.png';
+import SafeBiteImg from './assets/images/safebiteimg.jpg';
+import HustlrImg from './assets/images/hustlrimg.jpg';
 import SpendwiseApp from './assets/images/spendwiseapp.jpg';
-import ReviewbotImg from './assets/images/reviewbotimg.png';
+import ReviewbotImg from './assets/images/reviewbotimg.jpg';
 import CoverLetterTailorImg from './assets/images/coverlettertailorimg.svg';
 import RecipeFinderImg from './assets/images/recipefinderimg.svg';
 
