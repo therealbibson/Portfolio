@@ -100,8 +100,12 @@ export default function Hero({ onOpenContact, onOpenResume }: HeroProps) {
             className="fade-in h-[72svh] w-auto max-w-none object-contain object-bottom sm:h-[82svh] lg:h-[88svh]"
             style={{
               animationDelay: '200ms',
-              maskImage: 'linear-gradient(180deg, black 82%, transparent 99%)',
-              WebkitMaskImage: 'linear-gradient(180deg, black 82%, transparent 99%)',
+              maskImage:
+                'linear-gradient(180deg, black 82%, transparent 99%), linear-gradient(90deg, transparent 0%, black 6%, black 94%, transparent 100%)',
+              WebkitMaskImage:
+                'linear-gradient(180deg, black 82%, transparent 99%), linear-gradient(90deg, transparent 0%, black 6%, black 94%, transparent 100%)',
+              maskComposite: 'intersect',
+              WebkitMaskComposite: 'source-in',
             }}
             />
           )}
