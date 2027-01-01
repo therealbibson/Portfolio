@@ -1,94 +1,75 @@
-import { useState } from 'react';
-import { Plus } from 'lucide-react';
+import { motion } from 'motion/react';
 import { SKILL_CATEGORIES } from '../data';
 import DynamicIcon from './DynamicIcon';
-import Reveal from './Reveal';
 
 export default function Skills() {
-  const [openIndex, setOpenIndex] = useState<number | null>(0);
-
   return (
-    <section id="skills" className="relative border-t border-hairline">
-      <div className="mx-auto max-w-[1400px] px-5 sm:px-10 lg:px-16 py-20 sm:py-28">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
-          {/* Sticky heading column */}
-          <div className="lg:col-span-5">
-            <div className="lg:sticky lg:top-28">
-              <Reveal>
-                <p className="eyebrow text-teal/70">Technical skills</p>
-                <h2 className="mt-5 font-display font-light leading-[1.05] text-[clamp(2.4rem,6vw,4.4rem)] text-ink">
-                  Tools, languages <em className="italic text-teal">&amp; frameworks.</em>
-                </h2>
-                <p className="mt-6 max-w-md text-[0.95rem] leading-relaxed text-text-secondary">
-                  Technologies and tools I use to develop robust, production-grade applications — 3+ years working across this stack.
-                </p>
-              </Reveal>
-            </div>
-          </div>
+    <section
+      id="skills"
+      className="relative py-16 sm:py-20 max-w-6xl mx-auto px-4 sm:px-6 border-t border-stone-200"
+    >
+      <div className="flex flex-col items-start text-left gap-4 mb-12">
+        <span className="text-xs font-mono font-medium tracking-wider text-primary-blue uppercase">
+          Technical Skills
+        </span>
+        <h2 className="font-display font-bold text-3xl sm:text-4xl text-text-white tracking-tight">
+          Tools, Languages & Frameworks
+        </h2>
+        <p className="text-sm sm:text-base text-stone-600 max-w-2xl">
+          Technologies and tools I use to develop robust, production-grade applications — 3+ years working across this stack.
+        </p>
+      </div>
 
-          {/* Accordion rows */}
-          <div className="lg:col-span-7">
-            {SKILL_CATEGORIES.map((category, i) => {
-              const open = openIndex === i;
-              const panelId = `skills-panel-${i}`;
-              return (
-                <Reveal key={category.title} delay={i * 70}>
-                  <div className={`${i === 0 ? 'border-t' : ''} border-b border-hairline`}>
-                    <button
-                      type="button"
-                      onClick={() => setOpenIndex(open ? null : i)}
-                      aria-expanded={open}
-                      aria-controls={panelId}
-                      className="flex w-full items-center gap-4 sm:gap-6 py-6 sm:py-7 text-left cursor-pointer group"
-                    >
-                      <span aria-hidden="true" className="eyebrow text-teal/60 w-8 shrink-0">
-                        {String(i + 1).padStart(2, '0')}
-                      </span>
-                      <DynamicIcon name={category.icon} size={21} className="shrink-0 text-teal" />
-                      <span className="flex-1">
-                        <span className={`block font-display font-normal leading-tight text-2xl sm:text-[2rem] transition-colors ${open ? 'text-teal italic' : 'text-ink group-hover:text-teal'}`}>
-                          {category.title}
-                        </span>
-                        {category.description && (
-                          <span className="mt-1 block text-sm text-text-secondary">{category.description}</span>
-                        )}
-                      </span>
-                      <span aria-hidden="true" className="eyebrow text-text-secondary shrink-0">
-                        {category.items.length}
-                      </span>
-                      <Plus
-                        size={20}
-                        aria-hidden="true"
-                        className={`shrink-0 text-teal transition-transform duration-500 ${open ? 'rotate-45' : ''}`}
-                      />
-                    </button>
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6 w-full text-left">
+        {SKILL_CATEGORIES.map((category, idx) => {
+          return (
+            <motion.div
+              key={category.title}
+              initial={{ opacity: 0, y: 15 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.4, delay: idx * 0.08 }}
+              className="p-6 rounded-xl bg-surface-card border border-stone-200 flex flex-col gap-5 hover:border-stone-300 transition-colors"
+            >
+              {/* Category Header */}
+              <div className="flex items-center gap-3">
+                <div className="w-9 h-9 rounded-lg bg-bg-primary flex items-center justify-center border border-stone-200 text-primary-blue">
+                  <DynamicIcon name={category.icon} size={18} />
+                </div>
+                <div>
+                  <h3 className="font-display font-semibold text-base text-text-white">
+                    {category.title}
+                  </h3>
+                  {category.description && (
+                    <p className="text-xs text-stone-600">
+                      {category.description}
+                    </p>
+                  )}
+                </div>
+              </div>
 
-                    <div id={panelId} className={`accordion-panel ${open ? 'open' : ''}`}>
-                      <div>
-                        <ul className="pb-7 pl-12 sm:pl-[4.5rem] pr-2">
-                          {category.items.map((skill) => (
-                            <li
-                              key={skill.name}
-                              className="flex flex-wrap items-center gap-x-3 gap-y-1 border-t border-hairline py-3.5"
-                            >
-                              {skill.icon && (
-                                <DynamicIcon name={skill.icon} size={15} className="text-teal shrink-0" />
-                              )}
-                              <span className="text-[0.95rem] font-medium text-ink">{skill.name}</span>
-                              {skill.level && (
-                                <span className="eyebrow text-text-secondary ml-auto">{skill.level}</span>
-                              )}
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-                    </div>
+              {/* Skills Tags List */}
+              <div className="flex flex-wrap gap-2 pt-1">
+                {category.items.map((skill) => (
+                  <div
+                    key={skill.name}
+                    className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-bg-primary/80 border border-stone-200 text-xs text-stone-600 hover:border-primary-blue/40 transition-colors"
+                  >
+                    {skill.icon && (
+                      <DynamicIcon name={skill.icon} size={13} className="text-primary-blue" />
+                    )}
+                    <span>{skill.name}</span>
+                    {skill.level && (
+                      <span className="text-[10px] text-stone-600 font-mono">
+                        ({skill.level})
+                      </span>
+                    )}
                   </div>
-                </Reveal>
-              );
-            })}
-          </div>
-        </div>
+                ))}
+              </div>
+            </motion.div>
+          );
+        })}
       </div>
     </section>
   );

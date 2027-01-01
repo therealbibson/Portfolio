@@ -1,87 +1,96 @@
 import React from 'react';
-import { ArrowUp, Github, Linkedin } from 'lucide-react';
+import { Github, Linkedin, ArrowUp } from 'lucide-react';
 import { FaXTwitter } from 'react-icons/fa6';
 import { PERSONAL_INFO } from '../data';
-
-const LINKS = [
-  { label: 'About', href: '#about' },
-  { label: 'Projects', href: '#projects' },
-  { label: 'Skills', href: '#skills' },
-  { label: 'Services', href: '#services' },
-  // Experience hidden for now — { label: 'Experience', href: '#timeline' },
-  { label: 'Contact', href: '#contact' },
-];
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
 
+  const handleScrollToTop = () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
   const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
     e.preventDefault();
-    document.querySelector(href)?.scrollIntoView({ behavior: 'smooth' });
+    const targetElement = document.querySelector(href);
+    if (targetElement) {
+      targetElement.scrollIntoView({ behavior: 'smooth' });
+    }
   };
 
   return (
-    <footer data-dark-section className="on-dark relative overflow-hidden bg-teal-ink text-cream">
-      <div className="relative mx-auto max-w-[1400px] px-5 sm:px-10 lg:px-16 pt-14">
-        <div className="flex flex-col md:flex-row md:items-start justify-between gap-10 border-t border-cream/20 pt-10">
-          <div>
+    <footer className="relative bg-bg-primary border-t border-stone-200 py-10 px-4 sm:px-6">
+      <div className="max-w-6xl mx-auto flex flex-col gap-8">
+        <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+          {/* Brand Info */}
+          <div className="flex flex-col items-start gap-1">
             <a
               href="#overview"
               onClick={(e) => handleNavClick(e, '#overview')}
-              aria-label="Usman Abeeb — back to top"
-              className="font-display text-3xl font-semibold tracking-tight"
+              className="group cursor-pointer"
             >
-              UA<span aria-hidden="true" className="text-cream/50">.</span>
+              <span className="border-b-[3px] border-primary-blue/80 pb-0.5 font-display text-xl font-extrabold tracking-tight text-text-white transition-colors group-hover:text-primary-blue">
+                UA<span className="text-primary-blue">.</span>
+              </span>
             </a>
-            <p className="mt-2 text-sm text-cream/75">{PERSONAL_INFO.title}</p>
-            <p className="mt-1 text-sm text-cream/60">{PERSONAL_INFO.name}</p>
+            <span className="text-xs text-stone-600 font-medium">
+              {PERSONAL_INFO.title}
+            </span>
           </div>
 
-          <nav aria-label="Footer" className="flex flex-wrap gap-x-8 gap-y-3">
-            {LINKS.map((link) => (
-              <a
-                key={link.href}
-                href={link.href}
-                onClick={(e) => handleNavClick(e, link.href)}
-                className="eyebrow text-cream/80 hover:text-cream hover:italic transition-colors"
-              >
-                {link.label}
-              </a>
-            ))}
-          </nav>
+          {/* Quick links */}
+          <div className="flex flex-wrap gap-5 text-xs text-stone-600">
+            <a href="#about" onClick={(e) => handleNavClick(e, '#about')} className="hover:text-text-white transition-colors">About</a>
+            <a href="#skills" onClick={(e) => handleNavClick(e, '#skills')} className="hover:text-text-white transition-colors">Skills</a>
+            <a href="#services" onClick={(e) => handleNavClick(e, '#services')} className="hover:text-text-white transition-colors">Services</a>
+            <a href="#projects" onClick={(e) => handleNavClick(e, '#projects')} className="hover:text-text-white transition-colors">Projects</a>
+            {/* Experience hidden for now — <a href="#timeline" onClick={(e) => handleNavClick(e, '#timeline')} className="hover:text-text-white transition-colors">Experience</a> */}
+            <a href="#contact" onClick={(e) => handleNavClick(e, '#contact')} className="hover:text-text-white transition-colors">Contact</a>
+          </div>
 
-          <div className="flex items-center gap-6 text-cream/85">
-            <a href={PERSONAL_INFO.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub" className="hover:text-cream transition-colors">
-              <Github size={18} />
+          {/* Socials & Top */}
+          <div className="flex items-center gap-4">
+            <a
+              href={PERSONAL_INFO.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-stone-600 hover:text-text-white transition-colors"
+              title="GitHub"
+            >
+              <Github size={16} />
             </a>
-            <a href={PERSONAL_INFO.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className="hover:text-cream transition-colors">
-              <Linkedin size={18} />
+            <a
+              href={PERSONAL_INFO.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-stone-600 hover:text-text-white transition-colors"
+              title="LinkedIn"
+            >
+              <Linkedin size={16} />
             </a>
-            <a href={PERSONAL_INFO.twitter} target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)" className="hover:text-cream transition-colors">
-              <FaXTwitter size={17} />
+            <a
+              href={PERSONAL_INFO.twitter}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-stone-600 hover:text-text-white transition-colors"
+              title="X"
+            >
+              <FaXTwitter size={15} />
             </a>
             <button
-              type="button"
-              onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-              aria-label="Back to top"
-              className="rounded-full border border-cream/35 p-2.5 text-cream/85 hover:bg-cream hover:text-teal transition-colors cursor-pointer"
+              onClick={handleScrollToTop}
+              className="p-2 rounded-lg bg-surface-card border border-stone-200 text-stone-600 hover:text-text-white transition-colors cursor-pointer ml-2"
+              title="Back to Top"
             >
-              <ArrowUp size={15} />
+              <ArrowUp size={14} />
             </button>
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-cream/60">
+        <div className="border-t border-stone-200 pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-stone-600">
           <span>&copy; {currentYear} {PERSONAL_INFO.name}. All rights reserved.</span>
-          <span>Built with React, TypeScript &amp; Tailwind CSS</span>
+          <span>Built with React, TypeScript & Tailwind CSS</span>
         </div>
-      </div>
-
-      {/* Giant cropped watermark, like the reference footer */}
-      <div aria-hidden="true" className="pointer-events-none select-none overflow-hidden">
-        <p className="font-display font-light leading-[0.78] text-center text-[clamp(9rem,32vw,30rem)] text-cream/[0.07] translate-y-[24%]">
-          UA.
-        </p>
       </div>
     </footer>
   );

@@ -1,139 +1,122 @@
-import React, { useEffect, useState } from 'react';
-import { FileText, Menu, X } from 'lucide-react';
+import React, { useState, useEffect } from 'react';
+import { Menu, X, FileText } from 'lucide-react';
 
 interface HeaderProps {
   onOpenContact: () => void;
   onOpenResume: () => void;
 }
 
-const NAV_ITEMS = [
-  { label: 'About', href: '#about' },
-  { label: 'Projects', href: '#projects' },
-  { label: 'Skills', href: '#skills' },
-  { label: 'Services', href: '#services' },
-  // Experience hidden for now — { label: 'Experience', href: '#timeline' },
-  { label: 'Contact', href: '#contact' },
-];
-
 export default function Header({ onOpenContact, onOpenResume }: HeaderProps) {
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 20);
-    handleScroll();
-    window.addEventListener('scroll', handleScroll, { passive: true });
+    const handleScroll = () => {
+      setScrolled(window.scrollY > 20);
+    };
+
+    window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  useEffect(() => {
-    const handleKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setMobileMenuOpen(false);
-    };
-    window.addEventListener('keydown', handleKey);
-    return () => window.removeEventListener('keydown', handleKey);
-  }, []);
+  const navItems = [
+    { label: 'About', href: '#about' },
+    { label: 'Skills', href: '#skills' },
+    { label: 'Services', href: '#services' },
+    { label: 'Projects', href: '#projects' },
+    // Experience hidden for now — { label: 'Experience', href: '#timeline' },
+    { label: 'Contact', href: '#contact' },
+  ];
 
   const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
     e.preventDefault();
     setMobileMenuOpen(false);
-    document.querySelector(href)?.scrollIntoView({ behavior: 'smooth' });
+    const targetElement = document.querySelector(href);
+    if (targetElement) {
+      targetElement.scrollIntoView({ behavior: 'smooth' });
+    }
   };
-
-  // Transparent with cream text over the teal hero; solid cream bar once scrolled.
-  const solid = scrolled || mobileMenuOpen;
 
   return (
     <header
       id="portfolio-header"
       className={`fixed top-0 left-0 right-0 z-40 transition-all duration-200 ${
-        solid
-          ? 'bg-cream/95 backdrop-blur-md border-b border-hairline py-3 shadow-sm text-ink'
-          : 'on-dark bg-transparent py-4 sm:py-5 text-cream'
+        scrolled || mobileMenuOpen
+          ? 'bg-bg-primary/95 backdrop-blur-md border-b border-stone-200 py-3 shadow-lg'
+          : 'bg-transparent py-4 sm:py-5'
       }`}
     >
-      <div className="mx-auto flex max-w-[1400px] items-center justify-between px-5 sm:px-10 lg:px-16">
-        {/* Brand — left */}
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 flex items-center justify-between relative">
+        {/* Brand Name — Left */}
         <a
           href="#overview"
           onClick={(e) => handleNavClick(e, '#overview')}
-          className="shrink-0 cursor-pointer py-1"
-          aria-label="Usman Abeeb — back to top"
+          className="group cursor-pointer py-1 shrink-0"
         >
-          <span className="font-display text-2xl font-semibold tracking-tight">
-            UA<span className={solid ? 'text-teal' : 'text-emerald-300'}>.</span>
+          <span className="border-b-[3px] border-primary-blue/80 pb-0.5 font-display text-xl font-extrabold tracking-tight text-text-white transition-colors group-hover:text-primary-blue">
+            UA<span className="text-primary-blue">.</span>
           </span>
         </a>
 
-        {/* Desktop nav */}
-        <nav className="hidden items-center gap-8 md:flex" aria-label="Primary">
-          {NAV_ITEMS.map((item) => (
+        {/* Desktop Navigation — Centered absolutely */}
+        <nav className="hidden md:flex items-center gap-6 absolute left-1/2 -translate-x-1/2">
+          {navItems.map((item) => (
             <a
               key={item.href}
               href={item.href}
               onClick={(e) => handleNavClick(e, item.href)}
-              className={`text-[0.8rem] font-medium uppercase tracking-[0.14em] transition-opacity hover:opacity-70 ${
-                solid ? 'text-ink' : 'text-cream'
-              }`}
+              className="text-xs font-medium text-stone-600 hover:text-text-white transition-colors"
+            >
+              {item.label}
+            </a>
+          ))}
+        </nav>
+
+        {/* Right side — View Resume + Mobile Menu */}
+        <div className="flex items-center gap-3">
+          <button
+            onClick={onOpenResume}
+            className="hidden md:flex px-3.5 py-1.5 rounded-lg bg-[#0f3d3e] hover:bg-[#0a2e2f] text-xs font-semibold text-white transition-colors cursor-pointer items-center gap-1.5 shrink-0"
+          >
+            <FileText size={13} />
+            View Resume
+          </button>
+
+          {/* Mobile Menu Button */}
+          <button
+            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+            className="md:hidden p-2 rounded-lg text-stone-600 hover:text-text-white hover:bg-stone-100 transition-colors"
+            aria-label="Toggle Navigation"
+          >
+            {mobileMenuOpen ? <X size={22} /> : <Menu size={22} />}
+          </button>
+        </div>
+      </div>
+
+      {/* Mobile Menu Dropdown */}
+      {mobileMenuOpen && (
+        <div className="md:hidden bg-surface-card/95 backdrop-blur-xl border-b border-stone-200 px-6 py-5 flex flex-col gap-3 text-left animate-in slide-in-from-top-2 duration-200">
+          {navItems.map((item) => (
+            <a
+              key={item.href}
+              href={item.href}
+              onClick={(e) => handleNavClick(e, item.href)}
+              className="text-sm font-medium text-stone-600 hover:text-primary-blue py-1.5 transition-colors border-b border-stone-200"
             >
               {item.label}
             </a>
           ))}
           <button
-            type="button"
-            onClick={onOpenResume}
-            className={`inline-flex cursor-pointer items-center gap-2 rounded-lg px-4 py-2 text-[0.8rem] font-semibold uppercase tracking-[0.14em] transition-colors ${
-              solid
-                ? 'bg-teal text-cream hover:bg-teal-deep'
-                : 'bg-cream text-teal hover:bg-white'
-            }`}
-          >
-            <FileText size={15} aria-hidden="true" />
-            Resume
-          </button>
-        </nav>
-
-        {/* Mobile menu button */}
-        <button
-          type="button"
-          onClick={() => setMobileMenuOpen((open) => !open)}
-          aria-expanded={mobileMenuOpen}
-          aria-controls="mobile-nav"
-          aria-label={mobileMenuOpen ? 'Close menu' : 'Open menu'}
-          className={`cursor-pointer rounded-lg p-2 md:hidden ${solid ? 'text-ink' : 'text-cream'}`}
-        >
-          {mobileMenuOpen ? <X size={24} aria-hidden="true" /> : <Menu size={24} aria-hidden="true" />}
-        </button>
-      </div>
-
-      {/* Mobile dropdown */}
-      {mobileMenuOpen && (
-        <nav id="mobile-nav" className="border-t border-hairline px-5 pb-5 pt-3 md:hidden" aria-label="Mobile">
-          <ul className="flex flex-col">
-            {NAV_ITEMS.map((item) => (
-              <li key={item.href} className="border-b border-hairline last:border-b-0">
-                <a
-                  href={item.href}
-                  onClick={(e) => handleNavClick(e, item.href)}
-                  className="block py-3.5 font-display text-2xl font-light text-ink"
-                >
-                  {item.label}
-                </a>
-              </li>
-            ))}
-          </ul>
-          <button
-            type="button"
             onClick={() => {
               setMobileMenuOpen(false);
               onOpenResume();
             }}
-            className="mt-4 inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-lg bg-teal px-4 py-3 text-[0.8rem] font-semibold uppercase tracking-[0.14em] text-cream"
+            className="mt-3 w-full py-2.5 rounded-lg bg-[#0f3d3e] hover:bg-[#0a2e2f] text-xs font-semibold text-white text-center cursor-pointer flex items-center justify-center gap-2"
           >
-            <FileText size={15} aria-hidden="true" />
-            Resume
+            <FileText size={14} />
+            View Resume
           </button>
-        </nav>
+        </div>
       )}
     </header>
   );

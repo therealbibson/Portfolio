@@ -16,7 +16,7 @@ export default function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
   return (
     <div
       id="resume-modal-overlay"
-      className="fixed inset-0 z-[80] flex items-center justify-center p-3 sm:p-6 bg-slate-900/60 backdrop-blur-sm overflow-y-auto print:p-0 print:bg-white print:static"
+      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-slate-900/60 backdrop-blur-sm overflow-y-auto print:p-0 print:bg-white print:static"
       onClick={onClose}
     >
       <div
