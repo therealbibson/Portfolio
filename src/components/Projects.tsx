@@ -62,24 +62,6 @@ export default function Projects() {
           </div>
         </Reveal>
 
-        {/* Index — every work at a glance, tap to jump to it */}
-        <Reveal delay={150}>
-          <nav aria-label="Project index" className="mt-10 border-t border-hairline">
-            {PROJECTS.map((project, i) => (
-              <a
-                key={project.id}
-                href={`#project-${project.id}`}
-                className="group flex items-baseline gap-4 border-b border-hairline py-3.5 sm:gap-6"
-              >
-                <span className="eyebrow shrink-0 text-teal/60">{String(i + 1).padStart(2, '0')}</span>
-                <span className="font-display text-xl font-normal text-ink transition-colors group-hover:text-teal sm:text-2xl">
-                  {project.title}
-                </span>
-                <span className="eyebrow ml-auto shrink-0 text-text-secondary">{project.category}</span>
-              </a>
-            ))}
-          </nav>
-        </Reveal>
 
         {/* Editorial numbered rows */}
         <div key={filter} className="mt-6">
@@ -87,7 +69,7 @@ export default function Projects() {
             const index = PROJECTS.indexOf(project);
             const flip = index % 2 === 1;
             return (
-              <article key={project.id} id={`project-${project.id}`} className="fade-in scroll-mt-24 border-t border-hairline py-12 sm:py-16">
+              <article key={project.id} className="fade-in border-t border-hairline py-12 sm:py-16">
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-center">
                   {/* Numeral + image */}
                   <div className={`lg:col-span-7 ${flip ? 'lg:order-2' : ''}`}>
@@ -111,14 +93,8 @@ export default function Projects() {
                             loading="lazy"
                             decoding="async"
                             referrerPolicy="no-referrer"
-                            className="h-full w-full object-contain object-center transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+                            className="h-full w-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.04]"
                           />
-                        </span>
-                        <span className="flex items-baseline justify-between gap-4 border-t border-hairline bg-cream px-5 py-4">
-                          <span className="font-display text-lg font-normal leading-tight text-ink sm:text-xl">
-                            {String(index + 1).padStart(2, '0')} — {project.title}
-                          </span>
-                          <span className="eyebrow shrink-0 text-teal/70">{project.category}</span>
                         </span>
                       </button>
                     </div>
