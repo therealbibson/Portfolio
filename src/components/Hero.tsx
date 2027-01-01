@@ -1,52 +1,14 @@
-import { useEffect, useState } from 'react';
 import { ArrowDown, Download, Github, Linkedin } from 'lucide-react';
 import { FaXTwitter } from 'react-icons/fa6';
 import { PERSONAL_INFO } from '../data';
-import portraitImg from '../assets/images/IMG-20270101-WA1684.jpg';
+import transparentImg from '../assets/images/usman-abeeb-transparent.png';
 
 interface HeroProps {
   onOpenContact: () => void;
   onOpenResume: () => void;
 }
 
-/**
- * Exact transparent version of the portrait: only the white background
- * becomes transparent. Nothing is cropped, trimmed or eroded — every
- * pixel of the picture stays exactly as shot.
- */
-function useTransparent(src: string) {
-  const [img, setImg] = useState<string | null>(null);
-
-  useEffect(() => {
-    const image = new Image();
-    image.onload = () => {
-      const canvas = document.createElement('canvas');
-      canvas.width = image.naturalWidth;
-      canvas.height = image.naturalHeight;
-      const ctx = canvas.getContext('2d');
-      if (!ctx) return;
-      ctx.drawImage(image, 0, 0);
-      const data = ctx.getImageData(0, 0, canvas.width, canvas.height);
-      const px = data.data;
-      for (let i = 0; i < px.length; i += 4) {
-        const min = Math.min(px[i], px[i + 1], px[i + 2]);
-        const max = Math.max(px[i], px[i + 1], px[i + 2]);
-        if (max - min <= 30) {
-          px[i + 3] = Math.max(0, Math.min(255, ((252 - min) * 255) / 22));
-        }
-      }
-      ctx.putImageData(data, 0, 0);
-      setImg(canvas.toDataURL('image/png'));
-    };
-    image.src = src;
-  }, [src]);
-
-  return img;
-}
-
 export default function Hero({ onOpenContact, onOpenResume }: HeroProps) {
-  const transparentImg = useTransparent(portraitImg);
-
   const scrollTo = (href: string) => {
     document.querySelector(href)?.scrollIntoView({ behavior: 'smooth' });
   };
@@ -79,8 +41,7 @@ export default function Hero({ onOpenContact, onOpenResume }: HeroProps) {
 
         {/* Transparent portrait, centred, filling the screen */}
         <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 flex justify-center">
-          {transparentImg && (
-            <img
+          <img
               src={transparentImg}
               alt={`Portrait of ${PERSONAL_INFO.name}`}
               fetchPriority="high"
@@ -88,7 +49,6 @@ export default function Hero({ onOpenContact, onOpenResume }: HeroProps) {
               className="fade-in h-[66svh] w-auto max-w-none object-contain object-bottom sm:h-[84svh] lg:h-[90svh]"
               style={{ animationDelay: '200ms' }}
             />
-          )}
         </div>
 
         {/* Bottom fade so the headline sits cleanly */}
