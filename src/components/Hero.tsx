@@ -34,9 +34,13 @@ function useCutout(src: string) {
         const min = Math.min(r, g, b);
         const max = Math.max(r, g, b);
         // Near-white, low-saturation pixels are background.
-        if (min > 205 && max - min < 28) {
-          const alpha = Math.max(0, Math.min(1, (245 - min) / 40));
+        if (min > 185 && max - min < 34) {
+          const alpha = Math.max(0, Math.min(1, (232 - min) / 47));
           px[i + 3] = Math.round(px[i + 3] * alpha);
+          // Despill: pull fringe pixels toward the teal so no white halo remains
+          px[i] = Math.round(px[i] * alpha + 15 * (1 - alpha));
+          px[i + 1] = Math.round(px[i + 1] * alpha + 61 * (1 - alpha));
+          px[i + 2] = Math.round(px[i + 2] * alpha + 62 * (1 - alpha));
         }
       }
       ctx.putImageData(data, 0, 0);
@@ -69,7 +73,7 @@ export default function Hero({ onOpenContact, onOpenResume }: HeroProps) {
           'linear-gradient(180deg, #1a5a58 0%, #0f3d3e 38%, #082a2b 76%, #051e1f 100%)',
       }}
     >
-      <div className="relative mx-auto flex min-h-svh max-w-[1500px] flex-col px-5 sm:px-10 lg:px-16">
+      <div className="relative mx-auto flex h-svh min-h-[620px] max-w-[1500px] flex-col px-5 sm:px-10 lg:px-16">
         {/* Eyebrow row */}
         <div className="fade-in relative z-30 flex flex-wrap items-center justify-between gap-3 pt-24 sm:pt-28">
           <p className="eyebrow text-cream/80">{PERSONAL_INFO.title}</p>
@@ -79,7 +83,7 @@ export default function Hero({ onOpenContact, onOpenResume }: HeroProps) {
         {/* Monumental name behind the portrait, like the reference */}
         <h1
           aria-label={PERSONAL_INFO.name}
-          className="fade-in pointer-events-none absolute left-1/2 top-[15%] z-0 w-full -translate-x-1/2 whitespace-nowrap text-center font-display font-light uppercase leading-none tracking-[0.01em] text-cream text-[12.5vw] lg:text-[11.5vw]"
+          className="fade-in pointer-events-none absolute left-1/2 top-[14%] z-0 w-full -translate-x-1/2 whitespace-nowrap text-center font-display font-light uppercase leading-none tracking-[0.01em] text-cream text-[12.5vw] lg:text-[11.5vw]"
           style={{ animationDelay: '80ms' }}
         >
           Usman <span className="italic normal-case">Abeeb</span>
@@ -93,7 +97,7 @@ export default function Hero({ onOpenContact, onOpenResume }: HeroProps) {
             alt={`Portrait of ${PERSONAL_INFO.name}`}
             fetchPriority="high"
             decoding="async"
-            className="fade-in h-[68svh] w-auto max-w-none object-contain object-bottom sm:h-[76svh] lg:h-[84svh]"
+            className="fade-in h-[72svh] w-auto max-w-none object-contain object-bottom sm:h-[82svh] lg:h-[88svh]"
             style={{
               animationDelay: '200ms',
               maskImage: 'linear-gradient(180deg, black 82%, transparent 99%)',
@@ -114,7 +118,7 @@ export default function Hero({ onOpenContact, onOpenResume }: HeroProps) {
         />
 
         {/* Headline + actions, centred at the foot of the hero */}
-        <div className="relative z-20 mt-auto pb-10 pt-[52svh] text-center sm:pb-12 sm:pt-[58svh] lg:pt-[62svh]">
+        <div className="relative z-20 mt-auto pb-8 text-center sm:pb-10">
           <p
             className="fade-in inline-flex items-center gap-2.5 text-[0.78rem] font-medium tracking-wide text-cream/90"
             style={{ animationDelay: '320ms' }}
@@ -130,12 +134,6 @@ export default function Hero({ onOpenContact, onOpenResume }: HeroProps) {
             Full-stack developer. <em className="italic">Founder, Centric Labs.</em>
           </p>
 
-          <p
-            className="fade-in mx-auto mt-4 max-w-xl text-[0.95rem] leading-relaxed text-cream/85 sm:text-base"
-            style={{ animationDelay: '480ms' }}
-          >
-            {PERSONAL_INFO.bio}
-          </p>
 
           <div
             className="fade-in mt-7 flex flex-wrap items-center justify-center gap-3 sm:gap-4"
