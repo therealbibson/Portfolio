@@ -24,14 +24,28 @@ export default function Hero({ onOpenContact, onOpenResume }: HeroProps) {
       }}
     >
       {/* Full-screen portrait — fills the whole hero, fading into the teal */}
-      <div className="absolute inset-0" aria-hidden="true">
+      <div className="absolute inset-0 overflow-hidden" aria-hidden="true">
+        {/* Phones: picture fills the screen, face at the top */}
         <img
           src={avatarImg}
           alt=""
           fetchPriority="high"
           decoding="async"
           referrerPolicy="no-referrer"
-          className="h-full w-full object-cover object-[center_18%] sm:object-[72%_18%] lg:object-[78%_15%]"
+          className="h-full w-full object-cover object-[center_12%] lg:hidden"
+        />
+        {/* Desktop: full-height portrait anchored right, fading into the teal */}
+        <img
+          src={avatarImg}
+          alt=""
+          fetchPriority="high"
+          decoding="async"
+          referrerPolicy="no-referrer"
+          className="absolute right-0 top-0 hidden h-full w-auto max-w-none lg:block"
+          style={{
+            maskImage: 'linear-gradient(90deg, transparent 0%, black 38%)',
+            WebkitMaskImage: 'linear-gradient(90deg, transparent 0%, black 38%)',
+          }}
         />
         <div
           className="absolute inset-0"
@@ -51,7 +65,7 @@ export default function Hero({ onOpenContact, onOpenResume }: HeroProps) {
 
         {/* Monumental name with interlocking portrait */}
         <div className="relative mt-10 sm:mt-16" style={{ textShadow: '0 2px 30px rgba(5,30,31,0.55)' }}>
-          <h1 className="relative z-10 font-display font-light leading-[0.92] tracking-[-0.015em] text-[clamp(4.2rem,15.5vw,13.5rem)]">
+          <h1 className="relative z-10 font-display font-light leading-[0.92] tracking-[-0.015em] text-[clamp(4.2rem,13vw,11rem)]">
             <span className="fade-in block" style={{ animationDelay: '80ms' }}>Usman</span>
             <span className="fade-in block italic sm:pl-[12vw]" style={{ animationDelay: '180ms' }}>
               Abeeb
