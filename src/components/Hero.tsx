@@ -23,15 +23,34 @@ export default function Hero({ onOpenContact, onOpenResume }: HeroProps) {
           'linear-gradient(180deg, #15514f 0%, #0f3d3e 42%, #082a2b 78%, #051e1f 100%)',
       }}
     >
+      {/* Full-screen portrait — fills the whole hero, fading into the teal */}
+      <div className="absolute inset-0" aria-hidden="true">
+        <img
+          src={avatarImg}
+          alt=""
+          fetchPriority="high"
+          decoding="async"
+          referrerPolicy="no-referrer"
+          className="h-full w-full object-cover object-[center_18%] sm:object-[72%_18%] lg:object-[78%_15%]"
+        />
+        <div
+          className="absolute inset-0"
+          style={{
+            background:
+              'linear-gradient(90deg, rgba(5,30,31,0.96) 0%, rgba(8,42,43,0.88) 34%, rgba(15,61,62,0.45) 58%, rgba(15,61,62,0.08) 82%, rgba(5,30,31,0.25) 100%), linear-gradient(0deg, rgba(5,30,31,0.92) 0%, rgba(5,30,31,0) 42%), linear-gradient(180deg, rgba(5,30,31,0.55) 0%, rgba(5,30,31,0) 26%)',
+          }}
+        />
+      </div>
+
       <div className="relative mx-auto max-w-[1400px] px-5 sm:px-10 lg:px-16 pt-28 sm:pt-36 pb-16 sm:pb-20 min-h-svh flex flex-col">
         {/* Eyebrow row */}
-        <div className="fade-in relative z-10 flex flex-wrap items-center justify-between gap-3 lg:pr-[400px]">
+        <div className="fade-in relative z-10 flex flex-wrap items-center justify-between gap-3">
           <p className="eyebrow text-cream/75">{PERSONAL_INFO.title}</p>
           <p className="eyebrow hidden sm:block text-cream/75">{PERSONAL_INFO.location}</p>
         </div>
 
         {/* Monumental name with interlocking portrait */}
-        <div className="relative mt-6 sm:mt-10">
+        <div className="relative mt-10 sm:mt-16" style={{ textShadow: '0 2px 30px rgba(5,30,31,0.55)' }}>
           <h1 className="relative z-10 font-display font-light leading-[0.92] tracking-[-0.015em] text-[clamp(4.2rem,15.5vw,13.5rem)]">
             <span className="fade-in block" style={{ animationDelay: '80ms' }}>Usman</span>
             <span className="fade-in block italic sm:pl-[12vw]" style={{ animationDelay: '180ms' }}>
@@ -39,23 +58,6 @@ export default function Hero({ onOpenContact, onOpenResume }: HeroProps) {
             </span>
           </h1>
 
-          {/* Portrait — arch frame, overlapping the name on desktop,
-              sitting under it with a negative pull on phones */}
-          <div
-            className="fade-in relative z-0 mx-auto -mt-6 w-52 sm:w-64 lg:absolute lg:right-[2%] lg:top-1/2 lg:-translate-y-[58%] lg:mt-0 lg:w-[300px] xl:w-[340px]"
-            style={{ animationDelay: '280ms' }}
-          >
-            <div className="aspect-[3/4] overflow-hidden rounded-t-[999px] rounded-b-2xl border border-cream/25">
-              <img
-                src={avatarImg}
-                alt={`Portrait of ${PERSONAL_INFO.name}`}
-                fetchPriority="high"
-                decoding="async"
-                referrerPolicy="no-referrer"
-                className="h-full w-full object-cover object-top"
-              />
-            </div>
-          </div>
         </div>
 
         {/* Headline + bio + actions */}
