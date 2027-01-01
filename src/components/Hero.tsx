@@ -40,13 +40,13 @@ export default function Hero({ onOpenContact, onOpenResume }: HeroProps) {
         </h1>
 
         {/* Transparent portrait, centred, filling the screen */}
-        <div className="pointer-events-none absolute inset-x-0 bottom-[17svh] z-10 flex justify-center sm:bottom-0">
+        <div className="pointer-events-none absolute inset-x-0 bottom-[19svh] z-10 flex justify-center sm:bottom-0">
           <img
               src={transparentImg}
               alt={`Portrait of ${PERSONAL_INFO.name}`}
               fetchPriority="high"
               decoding="async"
-              className="fade-in h-auto w-[76vw] max-w-[380px] object-contain object-bottom sm:h-[84svh] sm:w-auto sm:max-w-none lg:h-[90svh]"
+              className="fade-in h-auto w-[94vw] max-w-[460px] object-contain object-bottom sm:h-[84svh] sm:w-auto sm:max-w-none lg:h-[90svh]"
               style={{ animationDelay: '200ms' }}
             />
         </div>
