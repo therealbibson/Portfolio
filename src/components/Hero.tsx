@@ -25,7 +25,7 @@ export default function Hero({ onOpenContact, onOpenResume }: HeroProps) {
     >
       <div className="relative mx-auto max-w-[1400px] px-5 sm:px-10 lg:px-16 pt-28 sm:pt-36 pb-16 sm:pb-20 min-h-svh flex flex-col">
         {/* Eyebrow row */}
-        <div className="fade-in flex flex-wrap items-center justify-between gap-3">
+        <div className="fade-in relative z-10 flex flex-wrap items-center justify-between gap-3 lg:pr-[400px]">
           <p className="eyebrow text-cream/75">{PERSONAL_INFO.title}</p>
           <p className="eyebrow hidden sm:block text-cream/75">{PERSONAL_INFO.location}</p>
         </div>
