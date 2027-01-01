@@ -33,14 +33,14 @@ export default function Hero({ onOpenContact, onOpenResume }: HeroProps) {
         {/* Monumental name behind the portrait, like the reference */}
         <h1
           aria-label={PERSONAL_INFO.name}
-          className="fade-in pointer-events-none absolute left-1/2 top-[13%] sm:top-[14%] z-0 w-full -translate-x-1/2 whitespace-nowrap text-center font-display font-light uppercase leading-none tracking-[0.01em] text-cream text-[13.5vw] sm:text-[12.5vw] lg:text-[11.5vw]"
+          className="fade-in pointer-events-none absolute left-1/2 top-[25%] sm:top-[14%] z-0 w-full -translate-x-1/2 whitespace-nowrap text-center font-display font-light uppercase leading-none tracking-[0.01em] text-cream text-[13.5vw] sm:text-[12.5vw] lg:text-[11.5vw]"
           style={{ animationDelay: '80ms' }}
         >
           Usman <span className="italic normal-case">Abeeb</span>
         </h1>
 
         {/* Transparent portrait, centred, filling the screen */}
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 flex justify-center">
+        <div className="pointer-events-none absolute inset-x-0 bottom-[16svh] z-10 flex justify-center sm:bottom-0">
           <img
               src={transparentImg}
               alt={`Portrait of ${PERSONAL_INFO.name}`}
