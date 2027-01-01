@@ -46,7 +46,7 @@ export default function Hero({ onOpenContact, onOpenResume }: HeroProps) {
               alt={`Portrait of ${PERSONAL_INFO.name}`}
               fetchPriority="high"
               decoding="async"
-              className="fade-in h-auto w-[94vw] max-w-[460px] object-contain object-bottom sm:h-[84svh] sm:w-auto sm:max-w-none lg:h-[90svh]"
+              className="fade-in h-auto w-[84vw] max-w-[400px] object-contain object-bottom sm:h-[84svh] sm:w-auto sm:max-w-none lg:h-[90svh]"
               style={{ animationDelay: '200ms' }}
             />
         </div>
