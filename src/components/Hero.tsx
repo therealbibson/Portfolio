@@ -25,9 +25,8 @@ export default function Hero({ onOpenContact, onOpenResume }: HeroProps) {
     >
       <div className="relative mx-auto flex h-svh min-h-[620px] max-w-[1500px] flex-col px-5 sm:px-10 lg:px-16">
         {/* Eyebrow row */}
-        <div className="fade-in relative z-30 flex flex-wrap items-center justify-between gap-3 pt-20 sm:pt-28">
-          <p className="eyebrow text-cream/80">{PERSONAL_INFO.title}</p>
-          <p className="eyebrow hidden text-cream/80 sm:block">{PERSONAL_INFO.location}</p>
+        <div className="fade-in relative z-30 pt-20 text-center sm:pt-28">
+          <p className="eyebrow text-cream/85">{PERSONAL_INFO.title}</p>
         </div>
 
         {/* Monumental name behind the portrait, like the reference */}
