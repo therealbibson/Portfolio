@@ -1,121 +1,191 @@
-import React, { useState, useEffect } from 'react';
-import { Menu, X, FileText } from 'lucide-react';
+import React, { useEffect, useRef, useState } from 'react';
+import { Github, Linkedin } from 'lucide-react';
+import { FaXTwitter } from 'react-icons/fa6';
+import { PERSONAL_INFO } from '../data';
 
 interface HeaderProps {
   onOpenContact: () => void;
   onOpenResume: () => void;
 }
 
+const NAV_ITEMS = [
+  { label: 'About', href: '#about' },
+  { label: 'Projects', href: '#projects' },
+  { label: 'Skills', href: '#skills' },
+  { label: 'Services', href: '#services' },
+  // Experience hidden for now — { label: 'Experience', href: '#timeline' },
+  { label: 'Contact', href: '#contact' },
+];
+
 export default function Header({ onOpenContact, onOpenResume }: HeaderProps) {
-  const [scrolled, setScrolled] = useState(false);
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [overDark, setOverDark] = useState(true);
+  const closeRef = useRef<HTMLButtonElement>(null);
 
+  // Adapt the fixed MENU pill / brand colour to the section behind it.
   useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 20);
+    const update = () => {
+      const darkSections = document.querySelectorAll<HTMLElement>('[data-dark-section]');
+      let dark = false;
+      darkSections.forEach((section) => {
+        const rect = section.getBoundingClientRect();
+        if (rect.top <= 44 && rect.bottom >= 44) dark = true;
+      });
+      setOverDark(dark);
     };
-
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
+    update();
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    return () => {
+      window.removeEventListener('scroll', update);
+      window.removeEventListener('resize', update);
+    };
   }, []);
 
-  const navItems = [
-    { label: 'About', href: '#about' },
-    { label: 'Skills', href: '#skills' },
-    { label: 'Services', href: '#services' },
-    { label: 'Projects', href: '#projects' },
-    // Experience hidden for now — { label: 'Experience', href: '#timeline' },
-    { label: 'Contact', href: '#contact' },
-  ];
+  useEffect(() => {
+    if (!menuOpen) return;
+    document.body.style.overflow = 'hidden';
+    closeRef.current?.focus();
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setMenuOpen(false);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => {
+      document.body.style.overflow = '';
+      window.removeEventListener('keydown', onKey);
+    };
+  }, [menuOpen]);
 
-  const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
+  const goTo = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
     e.preventDefault();
-    setMobileMenuOpen(false);
-    const targetElement = document.querySelector(href);
-    if (targetElement) {
-      targetElement.scrollIntoView({ behavior: 'smooth' });
+    setMenuOpen(false);
+    if (href === '#contact') {
+      // Let the overlay close before scrolling.
+      window.setTimeout(onOpenContact, 60);
+      return;
     }
+    window.setTimeout(() => {
+      document.querySelector(href)?.scrollIntoView({ behavior: 'smooth' });
+    }, 60);
   };
 
+  const pillClasses = menuOpen || overDark
+    ? 'bg-cream text-teal hover:bg-white'
+    : 'bg-teal text-cream hover:bg-teal-deep';
+
   return (
-    <header
-      id="portfolio-header"
-      className={`fixed top-0 left-0 right-0 z-40 transition-all duration-200 ${
-        scrolled || mobileMenuOpen
-          ? 'bg-bg-primary/95 backdrop-blur-md border-b border-stone-200 py-3 shadow-lg'
-          : 'bg-transparent py-4 sm:py-5'
-      }`}
-    >
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 flex items-center justify-between relative">
-        {/* Brand Name — Left */}
-        <a
-          href="#overview"
-          onClick={(e) => handleNavClick(e, '#overview')}
-          className="group cursor-pointer py-1 shrink-0"
+    <header id="portfolio-header">
+      {/* Fixed MENU pill — top left, adapts to light/dark sections */}
+      <div className="fixed top-4 left-4 sm:top-6 sm:left-8 z-[60] flex items-center gap-4">
+        <button
+          type="button"
+          onClick={() => setMenuOpen((open) => !open)}
+          aria-expanded={menuOpen}
+          aria-controls="site-menu"
+          aria-label={menuOpen ? 'Close menu' : 'Open menu'}
+          className={`inline-flex items-center gap-2.5 rounded-full px-5 py-2.5 text-[0.72rem] font-semibold uppercase tracking-[0.18em] transition-colors duration-300 cursor-pointer ${pillClasses}`}
         >
-          <span className="border-b-[3px] border-primary-blue/80 pb-0.5 font-display text-xl font-extrabold tracking-tight text-text-white transition-colors group-hover:text-primary-blue">
-            UA<span className="text-primary-blue">.</span>
+          <span aria-hidden="true" className="grid grid-cols-2 gap-[3px]">
+            <span className="h-[5px] w-[5px] rounded-full bg-current" />
+            <span className="h-[5px] w-[5px] rounded-full bg-current" />
+            <span className="h-[5px] w-[5px] rounded-full bg-current" />
+            <span className="h-[5px] w-[5px] rounded-full bg-current" />
           </span>
-        </a>
-
-        {/* Desktop Navigation — Centered absolutely */}
-        <nav className="hidden md:flex items-center gap-6 absolute left-1/2 -translate-x-1/2">
-          {navItems.map((item) => (
-            <a
-              key={item.href}
-              href={item.href}
-              onClick={(e) => handleNavClick(e, item.href)}
-              className="text-xs font-medium text-stone-600 hover:text-text-white transition-colors"
-            >
-              {item.label}
-            </a>
-          ))}
-        </nav>
-
-        {/* Right side — View Resume + Mobile Menu */}
-        <div className="flex items-center gap-3">
-          <button
-            onClick={onOpenResume}
-            className="hidden md:flex px-3.5 py-1.5 rounded-lg bg-[#0f3d3e] hover:bg-[#0a2e2f] text-xs font-semibold text-white transition-colors cursor-pointer items-center gap-1.5 shrink-0"
-          >
-            <FileText size={13} />
-            View Resume
-          </button>
-
-          {/* Mobile Menu Button */}
-          <button
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="md:hidden p-2 rounded-lg text-stone-600 hover:text-text-white hover:bg-stone-100 transition-colors"
-            aria-label="Toggle Navigation"
-          >
-            {mobileMenuOpen ? <X size={22} /> : <Menu size={22} />}
-          </button>
-        </div>
+          {menuOpen ? 'Close' : 'Menu'}
+        </button>
+        <span
+          aria-hidden="true"
+          className={`eyebrow hidden md:block transition-colors duration-300 ${
+            menuOpen || overDark ? 'text-cream/80' : 'text-teal/70'
+          }`}
+        >
+          Portfolio — 2027
+        </span>
       </div>
 
-      {/* Mobile Menu Dropdown */}
-      {mobileMenuOpen && (
-        <div className="md:hidden bg-surface-card/95 backdrop-blur-xl border-b border-stone-200 px-6 py-5 flex flex-col gap-3 text-left animate-in slide-in-from-top-2 duration-200">
-          {navItems.map((item) => (
-            <a
-              key={item.href}
-              href={item.href}
-              onClick={(e) => handleNavClick(e, item.href)}
-              className="text-sm font-medium text-stone-600 hover:text-primary-blue py-1.5 transition-colors border-b border-stone-200"
-            >
-              {item.label}
-            </a>
-          ))}
-          <button
-            onClick={() => {
-              setMobileMenuOpen(false);
-              onOpenResume();
-            }}
-            className="mt-3 w-full py-2.5 rounded-lg bg-[#0f3d3e] hover:bg-[#0a2e2f] text-xs font-semibold text-white text-center cursor-pointer flex items-center justify-center gap-2"
-          >
-            <FileText size={14} />
-            View Resume
+      {/* Brand — top right */}
+      <a
+        href="#overview"
+        onClick={(e) => goTo(e, '#overview')}
+        aria-label="Usman Abeeb — back to top"
+        className={`fixed top-4 right-4 sm:top-5 sm:right-8 z-[60] font-display text-2xl font-semibold tracking-tight transition-colors duration-300 ${
+          menuOpen || overDark ? 'text-cream' : 'text-teal'
+        }`}
+      >
+        UA<span aria-hidden="true" className={menuOpen || overDark ? 'text-cream/60' : 'text-teal/50'}>.</span>
+      </a>
+
+      {/* Full-screen overlay menu */}
+      {menuOpen && (
+        <div
+          id="site-menu"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Site menu"
+          className="on-dark fixed inset-0 z-50 bg-teal-ink text-cream flex flex-col justify-end overflow-y-auto"
+        >
+          {/* Hidden focus target so keyboard users land inside the overlay */}
+          <button ref={closeRef} type="button" className="sr-only" onClick={() => setMenuOpen(false)}>
+            Close menu
           </button>
+          <nav aria-label="Primary" className="px-6 sm:px-12 lg:px-20 pb-8 pt-28">
+            <p className="eyebrow text-cream/60 mb-6">Usman Abeeb — Full-Stack Developer</p>
+            <ul className="flex flex-col">
+              {NAV_ITEMS.map((item, i) => (
+                <li key={item.href} className="menu-link border-t border-cream/15" style={{ animationDelay: `${i * 70}ms` }}>
+                  <a
+                    href={item.href}
+                    onClick={(e) => goTo(e, item.href)}
+                    className="group flex items-baseline gap-5 py-2 sm:py-3"
+                  >
+                    <span aria-hidden="true" className="eyebrow text-cream/50 w-8 shrink-0">
+                      {String(i + 1).padStart(2, '0')}
+                    </span>
+                    <span
+                      className="menu-link-text font-display font-light leading-[1.05] text-[clamp(2.6rem,9vw,5.5rem)]"
+                      style={{ color: `rgba(247,245,240,${1 - i * 0.11})` }}
+                    >
+                      {item.label}
+                    </span>
+                  </a>
+                </li>
+              ))}
+              <li className="menu-link border-t border-b border-cream/15" style={{ animationDelay: `${NAV_ITEMS.length * 70}ms` }}>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMenuOpen(false);
+                    window.setTimeout(onOpenResume, 60);
+                  }}
+                  className="group flex items-baseline gap-5 py-2 sm:py-3 text-left cursor-pointer"
+                >
+                  <span aria-hidden="true" className="eyebrow text-cream/50 w-8 shrink-0">
+                    {String(NAV_ITEMS.length + 1).padStart(2, '0')}
+                  </span>
+                  <span className="menu-link-text font-display font-light italic leading-[1.05] text-[clamp(2.6rem,9vw,5.5rem)] text-cream/45">
+                    Resume
+                  </span>
+                </button>
+              </li>
+            </ul>
+
+            <div className="mt-10 flex flex-wrap items-center justify-between gap-5">
+              <a href={`mailto:${PERSONAL_INFO.email}`} className="text-sm text-cream/85 underline underline-offset-4 hover:text-cream">
+                {PERSONAL_INFO.email}
+              </a>
+              <div className="flex items-center gap-5 text-cream/85">
+                <a href={PERSONAL_INFO.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub" className="hover:text-cream transition-colors">
+                  <Github size={19} />
+                </a>
+                <a href={PERSONAL_INFO.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className="hover:text-cream transition-colors">
+                  <Linkedin size={19} />
+                </a>
+                <a href={PERSONAL_INFO.twitter} target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)" className="hover:text-cream transition-colors">
+                  <FaXTwitter size={18} />
+                </a>
+              </div>
+            </div>
+          </nav>
         </div>
       )}
     </header>

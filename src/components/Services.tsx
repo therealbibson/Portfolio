@@ -1,7 +1,7 @@
-import { motion } from 'motion/react';
+import { ArrowRight } from 'lucide-react';
 import { SERVICES } from '../data';
 import DynamicIcon from './DynamicIcon';
-import { ArrowRight } from 'lucide-react';
+import Reveal from './Reveal';
 
 interface ServicesProps {
   onOpenContact: () => void;
@@ -9,65 +9,72 @@ interface ServicesProps {
 
 export default function Services({ onOpenContact }: ServicesProps) {
   return (
-    <section
-      id="services"
-      className="relative py-16 sm:py-20 max-w-6xl mx-auto px-4 sm:px-6 border-t border-stone-200"
-    >
-      <div className="flex flex-col items-start text-left gap-4 mb-12">
-        <span className="text-xs font-mono font-medium tracking-wider text-primary-blue uppercase">
-          What I Offer
-        </span>
-        <h2 className="font-display font-bold text-3xl sm:text-4xl text-text-white tracking-tight">
-          Services & Capabilities
-        </h2>
-        <p className="text-sm sm:text-base text-stone-600 max-w-2xl">
-          End-to-end development services to help you build reliable, performant, and scalable applications.
-        </p>
-      </div>
+    <section id="services" className="relative border-t border-hairline" style={{ background: 'rgba(15,61,62,0.045)' }}>
+      <div className="mx-auto max-w-[1400px] px-5 sm:px-10 lg:px-16 py-20 sm:py-28">
+        <Reveal>
+          <p className="eyebrow text-teal/70">What I offer</p>
+          <div className="mt-5 flex flex-wrap items-end justify-between gap-8">
+            <h2 className="font-display font-light leading-[1.05] text-[clamp(2.4rem,6.5vw,4.8rem)] text-ink">
+              Services <em className="italic text-teal">&amp; capabilities.</em>
+            </h2>
+            <p className="max-w-sm text-[0.95rem] leading-relaxed text-text-secondary">
+              End-to-end development services to help you build reliable, performant, and scalable applications.
+            </p>
+          </div>
+        </Reveal>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6 w-full text-left">
-        {SERVICES.map((service, i) => {
-          return (
-            <motion.div
-              key={service.id}
-              initial={{ opacity: 0, y: 15 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.4, delay: i * 0.1 }}
-              className="p-6 sm:p-7 rounded-xl bg-surface-card border border-stone-200 hover:border-stone-300 transition-all flex flex-col"
-            >
-              <div>
-                <div className="w-10 h-10 rounded-lg bg-bg-primary flex items-center justify-center border border-stone-200 text-primary-blue mb-4">
-                  <DynamicIcon name={service.icon} size={20} />
-                </div>
+        <div className="mt-14">
+          {SERVICES.map((service, i) => {
+            const flip = i % 2 === 1;
+            return (
+              <Reveal key={service.id}>
+                <article className="border-t border-hairline py-12 sm:py-16">
+                  <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14">
+                    <div className={`lg:col-span-5 ${flip ? 'lg:order-2 lg:text-right' : ''}`}>
+                      <p className={`flex items-center gap-4 ${flip ? 'lg:flex-row-reverse' : ''}`}>
+                        <span aria-hidden="true" className="font-display font-light leading-none text-6xl text-teal/25 select-none">
+                          {String(i + 1).padStart(2, '0')}
+                        </span>
+                        <DynamicIcon name={service.icon} size={26} className="text-teal" />
+                      </p>
+                      <h3 className="mt-6 font-display font-normal leading-[1.12] text-[clamp(1.8rem,3.6vw,2.7rem)] text-ink">
+                        {service.title}
+                      </h3>
+                      <p className={`mt-4 max-w-md text-[0.95rem] leading-relaxed text-text-secondary ${flip ? 'lg:ml-auto' : ''}`}>
+                        {service.description}
+                      </p>
+                      <button
+                        type="button"
+                        onClick={onOpenContact}
+                        className="mt-7 inline-flex items-center gap-2 text-[0.78rem] font-semibold uppercase tracking-[0.14em] text-teal underline underline-offset-8 decoration-teal/40 hover:decoration-teal cursor-pointer"
+                      >
+                        Discuss a project
+                        <ArrowRight size={14} aria-hidden="true" />
+                      </button>
+                    </div>
 
-                <h3 className="font-display font-semibold text-lg text-text-white">
-                  {service.title}
-                </h3>
-                <p className="text-sm text-stone-600 mt-2 leading-relaxed">
-                  {service.description}
-                </p>
-
-                <ul className="mt-5 space-y-2 border-t border-stone-200 pt-4">
-                  {service.bullets.map((bullet, bIdx) => (
-                    <li key={bIdx} className="flex items-start gap-2 text-xs text-stone-600">
-                      <span className="w-1.5 h-1.5 rounded-full bg-[#0f3d3e] mt-1.5 flex-shrink-0" />
-                      <span>{bullet}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
-              <div
-                onClick={onOpenContact}
-                className="mt-6 pt-4 border-t border-stone-200 flex items-center gap-1.5 text-xs font-semibold text-primary-blue hover:text-primary-blue cursor-pointer transition-colors"
-              >
-                <span>Discuss a project</span>
-                <ArrowRight size={13} />
-              </div>
-            </motion.div>
-          );
-        })}
+                    <div className={`lg:col-span-7 ${flip ? 'lg:order-1' : ''}`}>
+                      <ul>
+                        {service.bullets.map((bullet, bIdx) => (
+                          <li
+                            key={bullet}
+                            className="flex gap-4 border-t border-hairline py-4 text-[0.95rem] leading-relaxed text-text-secondary first:border-t-0 lg:first:border-t"
+                          >
+                            <span aria-hidden="true" className="eyebrow pt-1 text-teal/60 shrink-0">
+                              {String(bIdx + 1).padStart(2, '0')}
+                            </span>
+                            <span>{bullet}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  </div>
+                </article>
+              </Reveal>
+            );
+          })}
+          <div className="border-t border-hairline" />
+        </div>
       </div>
     </section>
   );

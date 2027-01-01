@@ -1,21 +1,27 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Sora:wght@400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Inter:wght@400;500;600&display=swap');
 @import "tailwindcss";
 
 @theme {
   --font-sans: "Inter", system-ui, -apple-system, sans-serif;
-  --font-display: "Sora", system-ui, sans-serif;
-  --font-mono: "JetBrains Mono", SFMono-Regular, monospace;
+  --font-display: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-serif: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  /* Deep teal and warm off-white palette */
+  /* Deep teal and warm off-white palette (unchanged brand colours) */
   --color-bg-primary: #f7f5f0;
-  --color-surface-card: #ffffff;
+  --color-cream: #f7f5f0;
+  --color-surface-card: #fffdf8;
   --color-primary-blue: #0f3d3e;
+  --color-teal: #0f3d3e;
+  --color-teal-deep: #082a2b;
+  --color-teal-ink: #051e1f;
   --color-accent-purple: #0f3d3e;
-  --color-text-white: #1e2a28;
-  --color-text-secondary: #556662;
+  --color-text-white: #1c2a28;
+  --color-ink: #1c2a28;
+  --color-text-secondary: #46554f;
+  --color-hairline: rgba(15, 61, 62, 0.18);
 }
 
-/* Base custom styles to reinforce typography */
 html {
   font-family: var(--font-sans);
   scroll-behavior: smooth;
@@ -24,27 +30,114 @@ html {
   overflow-x: hidden;
 }
 
-h1, h2, h3, h4, h5, h6 {
+body { overflow-x: hidden; }
+
+h1, h2, h3, .font-display {
   font-family: var(--font-display);
-  letter-spacing: -0.025em;
+  letter-spacing: -0.01em;
 }
 
-pre, code, .font-mono {
-  font-family: var(--font-mono);
+::selection { background: #0f3d3e; color: #f7f5f0; }
+
+:focus-visible {
+  outline: 2px solid #0f3d3e;
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+.on-dark :focus-visible, .on-dark:focus-visible {
+  outline-color: #f7f5f0;
 }
 
-/* Custom modern scrollbar styling */
-::-webkit-scrollbar {
-  width: 6px;
+/* Small uppercase letter-spaced eyebrow label */
+.eyebrow {
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
 }
-::-webkit-scrollbar-track {
-  background: var(--color-bg-primary);
+
+/* Editorial buttons: soft rectangles, uppercase labels, rolling label on hover */
+.btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 0.95rem 1.9rem;
+  border-radius: 0.65rem;
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+  overflow: hidden;
 }
-::-webkit-scrollbar-thumb {
-  background: #b0a58d;
+.btn .btn-label { display: block; transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1); }
+.btn:hover .btn-label { transform: translateY(-0.12em); }
+.btn-cream { background: #f7f5f0; color: #0f3d3e; border: 1px solid #f7f5f0; }
+.btn-cream:hover { background: #ffffff; }
+.btn-outline-cream { background: transparent; color: #f7f5f0; border: 1px solid rgba(247,245,240,0.55); }
+.btn-outline-cream:hover { border-color: #f7f5f0; background: rgba(247,245,240,0.08); }
+.btn-teal { background: #0f3d3e; color: #f7f5f0; border: 1px solid #0f3d3e; }
+.btn-teal:hover { background: #082a2b; }
+.btn:disabled { opacity: 0.55; cursor: wait; }
+
+/* Gentle fade/slide-in on scroll (see Reveal.tsx) */
+.reveal {
+  opacity: 0;
+  transform: translateY(26px);
+  transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1), transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
 }
-::-webkit-scrollbar-thumb:hover {
-  background: var(--color-primary-blue);
+.reveal.is-visible { opacity: 1; transform: none; }
+
+/* Scroll-linked word darkening (About statement) */
+.statement-word { transition: color 0.35s ease; }
+
+/* Full-screen menu overlay link entrance */
+@keyframes menu-link-in {
+  from { opacity: 0; transform: translateY(34px); }
+  to { opacity: 1; transform: none; }
+}
+.menu-link { animation: menu-link-in 0.7s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.menu-link .menu-link-text { transition: font-style 0.15s ease, color 0.25s ease, transform 0.35s cubic-bezier(0.16,1,0.3,1); display: inline-block; }
+.menu-link:hover .menu-link-text, .menu-link:focus-visible .menu-link-text {
+  font-style: italic;
+  transform: translateX(0.35rem);
+}
+
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+.fade-in { animation: fade-in 0.65s cubic-bezier(0.16, 1, 0.3, 1) both; }
+
+@keyframes modal-in {
+  from { opacity: 0; transform: translateY(18px) scale(0.985); }
+  to { opacity: 1; transform: none; }
+}
+.modal-in { animation: modal-in 0.35s cubic-bezier(0.16, 1, 0.3, 1) both; }
+
+/* Accordion panel */
+.accordion-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.accordion-panel.open { grid-template-rows: 1fr; }
+.accordion-panel > div { overflow: hidden; }
+
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--color-bg-primary); }
+::-webkit-scrollbar-thumb { background: #9db3ac; }
+::-webkit-scrollbar-thumb:hover { background: var(--color-primary-blue); }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal, .fade-in, .menu-link, .modal-in { opacity: 1 !important; transform: none !important; animation: none !important; transition: none !important; }
+  .btn .btn-label, .menu-link .menu-link-text, .accordion-panel, .statement-word { transition: none !important; }
 }
 
 /* =========================================================================

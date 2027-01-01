@@ -1,6 +1,4 @@
-import React from 'react';
-import { motion } from 'motion/react';
-import { ArrowRight, Download, Mail, Github, Linkedin } from 'lucide-react';
+import { ArrowDown, Download, Github, Linkedin } from 'lucide-react';
 import { FaXTwitter } from 'react-icons/fa6';
 import { PERSONAL_INFO } from '../data';
 import avatarImg from '../assets/images/portfolio_pic.jpg';
@@ -11,205 +9,109 @@ interface HeroProps {
 }
 
 export default function Hero({ onOpenContact, onOpenResume }: HeroProps) {
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.05,
-        delayChildren: 0,
-      },
-    },
+  const scrollTo = (href: string) => {
+    document.querySelector(href)?.scrollIntoView({ behavior: 'smooth' });
   };
-
-  const itemVariants = {
-    hidden: { opacity: 0, y: 15 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: { duration: 0.4, ease: [0.16, 1, 0.3, 1] },
-    },
-  };
-
-  const handleNavClick = (e: React.MouseEvent<HTMLButtonElement>, href: string) => {
-    e.preventDefault();
-    const targetElement = document.querySelector(href);
-    if (targetElement) {
-      targetElement.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
-
-  // Professional portrait — 3:4 frame matching the photo (1086x1448), face
-  // anchored at the top so it is never cropped. Static, thin stone border,
-  // subtle shadow, no glow or floating.
-  const renderAvatar = (isMobile = false) => (
-    <div className="relative">
-      <div
-        className={`relative ${
-          isMobile
-            ? 'w-56 sm:w-64 aspect-[3/4]'
-            : 'w-[300px] xl:w-[340px] aspect-[3/4]'
-        } rounded-2xl overflow-hidden border border-stone-200 bg-surface-card p-1 shadow-sm`}
-      >
-        <div className="w-full h-full bg-surface-card rounded-xl overflow-hidden relative">
-          <img
-            src={avatarImg}
-            alt={PERSONAL_INFO.name}
-            fetchPriority="high"
-            decoding="async"
-            referrerPolicy="no-referrer"
-            className="w-full h-full object-cover object-top"
-          />
-        </div>
-      </div>
-    </div>
-  );
 
   return (
     <section
       id="overview"
-      className="relative min-h-[90vh] flex items-center justify-center pt-24 sm:pt-28 pb-12 sm:pb-16 max-w-6xl mx-auto px-4 sm:px-6"
+      data-dark-section
+      className="on-dark relative overflow-hidden text-cream"
+      style={{
+        background:
+          'linear-gradient(180deg, #15514f 0%, #0f3d3e 42%, #082a2b 78%, #051e1f 100%)',
+      }}
     >
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 w-full items-center">
-        {/* Left Column (Main Intro on Desktop, Full Flow on Mobile) */}
-        <motion.div
-          variants={containerVariants}
-          initial="hidden"
-          animate="visible"
-          className="lg:col-span-7 flex flex-col items-start gap-5 sm:gap-6 text-left"
-        >
-          {/* Status Badge */}
-          <motion.div
-            variants={itemVariants}
-            className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-surface-card border border-stone-200 text-[11px] sm:text-xs font-mono text-text-secondary"
-          >
-            <span className="flex h-2 w-2 rounded-full bg-emerald-600 animate-pulse" />
-            <span>Available for new projects & opportunities</span>
-          </motion.div>
+      <div className="relative mx-auto max-w-[1400px] px-5 sm:px-10 lg:px-16 pt-28 sm:pt-36 pb-16 sm:pb-20 min-h-svh flex flex-col">
+        {/* Eyebrow row */}
+        <div className="fade-in flex flex-wrap items-center justify-between gap-3">
+          <p className="eyebrow text-cream/75">{PERSONAL_INFO.title}</p>
+          <p className="eyebrow hidden sm:block text-cream/75">{PERSONAL_INFO.location}</p>
+        </div>
 
-          {/* Headline */}
-          <motion.h1
-            variants={itemVariants}
-            className="font-display font-bold text-3xl sm:text-5xl lg:text-6xl text-text-white tracking-tight leading-[1.15]"
-          >
-            Hi, I'm <span className="text-primary-blue">{PERSONAL_INFO.name}</span>.
-            <br />
-            <span className="text-2xl sm:text-4xl lg:text-5xl text-stone-600 font-semibold">
-              Full-Stack Developer & Software Engineer
+        {/* Monumental name with interlocking portrait */}
+        <div className="relative mt-6 sm:mt-10">
+          <h1 className="relative z-10 font-display font-light leading-[0.92] tracking-[-0.015em] text-[clamp(4.2rem,15.5vw,13.5rem)]">
+            <span className="fade-in block" style={{ animationDelay: '80ms' }}>Usman</span>
+            <span className="fade-in block italic sm:pl-[12vw]" style={{ animationDelay: '180ms' }}>
+              Abeeb
             </span>
-          </motion.h1>
+          </h1>
 
-          {/* Role Pills */}
-          <motion.div
-            variants={itemVariants}
-            className="flex flex-wrap gap-1.5 sm:gap-2 text-[11px] sm:text-xs font-medium text-text-secondary"
+          {/* Portrait — arch frame, overlapping the name on desktop,
+              sitting under it with a negative pull on phones */}
+          <div
+            className="fade-in relative z-0 mx-auto -mt-6 w-52 sm:w-64 lg:absolute lg:right-[2%] lg:top-1/2 lg:-translate-y-[58%] lg:mt-0 lg:w-[300px] xl:w-[340px]"
+            style={{ animationDelay: '280ms' }}
           >
-            {PERSONAL_INFO.roles.map((role) => (
-              <span
-                key={role}
-                className="px-2.5 py-1 rounded-md bg-surface-card border border-stone-200 text-stone-600"
-              >
-                {role}
-              </span>
-            ))}
-          </motion.div>
-
-          {/* Mobile-Only Avatar (In-between Roles and Bio) */}
-          <motion.div
-            variants={itemVariants}
-            className="lg:hidden w-full flex justify-center py-4 sm:py-5"
-          >
-            {renderAvatar(true)}
-          </motion.div>
-
-          {/* Bio Description */}
-          <motion.p
-            variants={itemVariants}
-            className="text-sm sm:text-base text-text-secondary font-sans max-w-xl leading-relaxed"
-          >
-            {PERSONAL_INFO.bio}
-          </motion.p>
-
-          {/* Action CTAs */}
-          <motion.div
-            variants={itemVariants}
-            className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4 w-full sm:w-auto pt-1"
-          >
-            <button
-              id="hero-view-projects"
-              onClick={(e) => handleNavClick(e, '#projects')}
-              className="px-6 py-3 rounded-lg text-sm font-semibold text-white bg-[#0f3d3e] hover:bg-[#0a2e2f] transition-all duration-200 flex items-center justify-center gap-2 cursor-pointer shadow-md shadow-stone-900/10"
-            >
-              View Projects
-              <ArrowRight size={16} />
-            </button>
-
-            <div className="grid grid-cols-2 sm:flex gap-3">
-              <button
-                id="hero-download-resume"
-                onClick={onOpenResume}
-                className="px-5 py-3 rounded-lg text-sm font-semibold text-stone-600 hover:text-text-white bg-surface-card hover:bg-stone-100 border border-stone-200 transition-all duration-200 flex items-center justify-center gap-2 cursor-pointer"
-              >
-                <Download size={16} />
-                Resume
-              </button>
-
-              <button
-                id="hero-contact-me"
-                onClick={onOpenContact}
-                className="px-5 py-3 rounded-lg text-sm font-semibold text-stone-600 hover:text-text-white bg-surface-card hover:bg-stone-100 border border-stone-200 transition-all duration-200 flex items-center justify-center gap-2 cursor-pointer"
-              >
-                <Mail size={16} />
-                Contact
-              </button>
+            <div className="aspect-[3/4] overflow-hidden rounded-t-[999px] rounded-b-2xl border border-cream/25">
+              <img
+                src={avatarImg}
+                alt={`Portrait of ${PERSONAL_INFO.name}`}
+                fetchPriority="high"
+                decoding="async"
+                referrerPolicy="no-referrer"
+                className="h-full w-full object-cover object-top"
+              />
             </div>
-          </motion.div>
+          </div>
+        </div>
 
-          {/* Social Links */}
-          <motion.div
-            variants={itemVariants}
-            className="flex items-center gap-4 pt-2 text-text-secondary text-sm"
-          >
-            <span className="text-xs font-mono text-stone-600">Find me on:</span>
-            <a
-              href={PERSONAL_INFO.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="p-1.5 rounded hover:bg-stone-100 hover:text-primary-blue transition-colors"
-              title="GitHub"
-            >
-              <Github size={18} />
-            </a>
-            <a
-              href={PERSONAL_INFO.linkedin}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="p-1.5 rounded hover:bg-stone-100 hover:text-primary-blue transition-colors"
-              title="LinkedIn"
-            >
-              <Linkedin size={18} />
-            </a>
-            <a
-              href={PERSONAL_INFO.twitter}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="p-1.5 rounded hover:bg-stone-100 hover:text-primary-blue transition-colors"
-              title="X (Twitter)"
-            >
-              <FaXTwitter size={17} />
-            </a>
-          </motion.div>
-        </motion.div>
+        {/* Headline + bio + actions */}
+        <div className="relative z-10 mt-10 sm:mt-14 lg:max-w-[62%]">
+          <p className="fade-in inline-flex items-center gap-2.5 text-[0.78rem] font-medium tracking-wide text-cream/90" style={{ animationDelay: '320ms' }}>
+            <span aria-hidden="true" className="h-2 w-2 rounded-full bg-emerald-300 animate-pulse" />
+            Available for new projects &amp; opportunities
+          </p>
 
-        {/* Desktop-Only Avatar Container */}
-        <div className="hidden lg:flex lg:col-span-5 items-center justify-center">
-          <motion.div
-            initial={{ opacity: 0, scale: 0.9 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.6, ease: 'easeOut' }}
+          <p
+            className="fade-in mt-5 font-display font-light leading-[1.12] text-[clamp(1.9rem,5.2vw,3.4rem)]"
+            style={{ animationDelay: '400ms' }}
           >
-            {renderAvatar(false)}
-          </motion.div>
+            Full-stack developer.{' '}
+            <em className="italic">Founder, Centric Labs.</em>
+          </p>
+
+          <p className="fade-in mt-6 max-w-xl text-[0.98rem] sm:text-base leading-relaxed text-cream/85" style={{ animationDelay: '480ms' }}>
+            {PERSONAL_INFO.bio}
+          </p>
+
+          <p className="fade-in eyebrow mt-7 text-cream/70 leading-loose" style={{ animationDelay: '540ms' }}>
+            {PERSONAL_INFO.roles.join('  ·  ')}
+          </p>
+
+          <div className="fade-in mt-9 flex flex-wrap items-center gap-3 sm:gap-4" style={{ animationDelay: '620ms' }}>
+            <button type="button" id="hero-view-projects" onClick={() => scrollTo('#projects')} className="btn btn-cream">
+              <span className="btn-label">View work</span>
+              <ArrowDown size={15} aria-hidden="true" />
+            </button>
+            <button type="button" id="hero-download-resume" onClick={onOpenResume} className="btn btn-outline-cream">
+              <Download size={15} aria-hidden="true" />
+              <span className="btn-label">Resume</span>
+            </button>
+            <button
+              type="button"
+              id="hero-contact-me"
+              onClick={onOpenContact}
+              className="px-2 py-3 text-[0.78rem] font-semibold uppercase tracking-[0.14em] text-cream underline underline-offset-8 decoration-cream/50 hover:decoration-cream transition-colors cursor-pointer"
+            >
+              Contact
+            </button>
+          </div>
+
+          <div className="fade-in mt-10 flex items-center gap-6 text-cream/85" style={{ animationDelay: '700ms' }}>
+            <span className="eyebrow text-cream/60">Find me on</span>
+            <a href={PERSONAL_INFO.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub" className="hover:text-cream transition-colors">
+              <Github size={19} />
+            </a>
+            <a href={PERSONAL_INFO.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className="hover:text-cream transition-colors">
+              <Linkedin size={19} />
+            </a>
+            <a href={PERSONAL_INFO.twitter} target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)" className="hover:text-cream transition-colors">
+              <FaXTwitter size={18} />
+            </a>
+          </div>
         </div>
       </div>
     </section>

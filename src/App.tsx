@@ -35,9 +35,9 @@ export default function App() {
       <main className="relative z-10 w-full">
         <Hero onOpenContact={handleOpenContact} onOpenResume={handleOpenResume} />
         <About />
+        <Projects />
         <Skills />
         <Services onOpenContact={handleOpenContact} />
-        <Projects />
         {/* Experience hidden for now — <Timeline /> */}
         <Contact />
       </main>
