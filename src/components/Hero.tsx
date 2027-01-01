@@ -23,10 +23,10 @@ export default function Hero({ onOpenContact, onOpenResume }: HeroProps) {
           'linear-gradient(180deg, #1a5a58 0%, #0f3d3e 38%, #082a2b 76%, #051e1f 100%)',
       }}
     >
-      <div className="relative mx-auto flex h-svh min-h-[620px] max-w-[1500px] flex-col px-5 sm:px-10 lg:px-16">
+      <div className="relative mx-auto flex h-svh min-h-[620px] max-w-[1500px] flex-col px-0 sm:px-10 lg:px-16">
         {/* Eyebrow row */}
         <div className="fade-in relative z-30 pt-20 text-left sm:pt-28">
-          <p className="eyebrow text-cream/85">{PERSONAL_INFO.title}</p>
+          <p className="eyebrow px-5 text-[0.6rem] text-cream/85 sm:px-0 sm:text-[0.72rem]">{PERSONAL_INFO.title}</p>
         </div>
 
         {/* Monumental name behind the portrait, like the reference */}
@@ -45,14 +45,14 @@ export default function Hero({ onOpenContact, onOpenResume }: HeroProps) {
               alt={`Portrait of ${PERSONAL_INFO.name}`}
               fetchPriority="high"
               decoding="async"
-              className="fade-in h-auto w-[92vw] max-w-[440px] object-contain object-bottom sm:h-[84svh] sm:w-auto sm:max-w-none lg:h-[90svh]"
+              className="fade-in h-auto w-full max-w-none object-contain object-bottom sm:h-[84svh] sm:w-auto sm:max-w-none lg:h-[90svh]"
               style={{ animationDelay: '200ms' }}
             />
         </div>
 
 
         {/* Headline + actions, centred at the foot of the hero */}
-        <div className="relative z-20 mt-auto pb-6 text-center sm:pb-10">
+        <div className="relative z-20 mt-auto px-5 pb-6 text-center sm:px-0 sm:pb-10">
           <p
             className="fade-in inline-flex items-center gap-2.5 text-[0.78rem] font-medium tracking-wide text-cream/90"
             style={{ animationDelay: '320ms' }}
