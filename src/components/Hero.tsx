@@ -63,7 +63,7 @@ export default function Hero({ onOpenContact, onOpenResume }: HeroProps) {
     >
       <div className="relative mx-auto flex h-svh min-h-[620px] max-w-[1500px] flex-col px-5 sm:px-10 lg:px-16">
         {/* Eyebrow row */}
-        <div className="fade-in relative z-30 flex flex-wrap items-center justify-between gap-3 pt-24 sm:pt-28">
+        <div className="fade-in relative z-30 flex flex-wrap items-center justify-between gap-3 pt-20 sm:pt-28">
           <p className="eyebrow text-cream/80">{PERSONAL_INFO.title}</p>
           <p className="eyebrow hidden text-cream/80 sm:block">{PERSONAL_INFO.location}</p>
         </div>
@@ -71,7 +71,7 @@ export default function Hero({ onOpenContact, onOpenResume }: HeroProps) {
         {/* Monumental name behind the portrait, like the reference */}
         <h1
           aria-label={PERSONAL_INFO.name}
-          className="fade-in pointer-events-none absolute left-1/2 top-[14%] z-0 w-full -translate-x-1/2 whitespace-nowrap text-center font-display font-light uppercase leading-none tracking-[0.01em] text-cream text-[12.5vw] lg:text-[11.5vw]"
+          className="fade-in pointer-events-none absolute left-1/2 top-[13%] sm:top-[14%] z-0 w-full -translate-x-1/2 whitespace-nowrap text-center font-display font-light uppercase leading-none tracking-[0.01em] text-cream text-[13.5vw] sm:text-[12.5vw] lg:text-[11.5vw]"
           style={{ animationDelay: '80ms' }}
         >
           Usman <span className="italic normal-case">Abeeb</span>
@@ -85,7 +85,7 @@ export default function Hero({ onOpenContact, onOpenResume }: HeroProps) {
               alt={`Portrait of ${PERSONAL_INFO.name}`}
               fetchPriority="high"
               decoding="async"
-              className="fade-in h-[74svh] w-auto max-w-none object-contain object-bottom sm:h-[84svh] lg:h-[90svh]"
+              className="fade-in h-[66svh] w-auto max-w-none object-contain object-bottom sm:h-[84svh] lg:h-[90svh]"
               style={{ animationDelay: '200ms' }}
             />
           )}
@@ -102,7 +102,7 @@ export default function Hero({ onOpenContact, onOpenResume }: HeroProps) {
         />
 
         {/* Headline + actions, centred at the foot of the hero */}
-        <div className="relative z-20 mt-auto pb-8 text-center sm:pb-10">
+        <div className="relative z-20 mt-auto pb-6 text-center sm:pb-10">
           <p
             className="fade-in inline-flex items-center gap-2.5 text-[0.78rem] font-medium tracking-wide text-cream/90"
             style={{ animationDelay: '320ms' }}
@@ -112,14 +112,14 @@ export default function Hero({ onOpenContact, onOpenResume }: HeroProps) {
           </p>
 
           <p
-            className="fade-in mx-auto mt-4 max-w-3xl font-display font-light leading-[1.12] text-[clamp(1.9rem,4.6vw,3.2rem)]"
+            className="fade-in mx-auto mt-4 max-w-3xl font-display font-light leading-[1.12] text-[clamp(1.55rem,6.5vw,3.2rem)]"
             style={{ animationDelay: '400ms' }}
           >
             Full-stack developer. <em className="italic">Founder, Centric Labs.</em>
           </p>
 
           <div
-            className="fade-in mt-7 flex flex-wrap items-center justify-center gap-3 sm:gap-4"
+            className="fade-in mt-5 flex flex-wrap items-center justify-center gap-3 sm:mt-7 sm:gap-4"
             style={{ animationDelay: '500ms' }}
           >
             <button type="button" id="hero-view-projects" onClick={() => scrollTo('#projects')} className="btn btn-cream">
@@ -141,7 +141,7 @@ export default function Hero({ onOpenContact, onOpenResume }: HeroProps) {
           </div>
 
           <div
-            className="fade-in mt-7 flex items-center justify-center gap-6 text-cream/85"
+            className="fade-in mt-5 flex items-center justify-center gap-6 sm:mt-7 text-cream/85"
             style={{ animationDelay: '580ms' }}
           >
             <span className="eyebrow text-cream/60">Find me on</span>
