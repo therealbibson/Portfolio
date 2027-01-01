@@ -33,7 +33,7 @@ export default function Hero({ onOpenContact, onOpenResume }: HeroProps) {
         {/* Monumental name behind the portrait, like the reference */}
         <h1
           aria-label={PERSONAL_INFO.name}
-          className="fade-in pointer-events-none absolute left-1/2 top-[18%] sm:top-[14%] z-0 w-full -translate-x-1/2 whitespace-nowrap text-center font-display font-light uppercase leading-none tracking-[0.01em] text-cream text-[13.5vw] sm:text-[12.5vw] lg:text-[11.5vw]"
+          className="fade-in pointer-events-none absolute left-1/2 top-[18%] sm:top-[14%] z-0 w-full -translate-x-1/2 whitespace-nowrap text-center font-display font-light uppercase leading-none tracking-[0.01em] text-cream text-[16vw] sm:text-[13vw] lg:text-[11.5vw]"
           style={{ animationDelay: '80ms' }}
         >
           Usman <span className="italic normal-case">Abeeb</span>
@@ -46,7 +46,7 @@ export default function Hero({ onOpenContact, onOpenResume }: HeroProps) {
               alt={`Portrait of ${PERSONAL_INFO.name}`}
               fetchPriority="high"
               decoding="async"
-              className="fade-in h-auto w-[86vw] max-w-[420px] object-contain object-bottom sm:h-[84svh] sm:w-auto sm:max-w-none lg:h-[90svh]"
+              className="fade-in h-auto w-[76vw] max-w-[380px] object-contain object-bottom sm:h-[84svh] sm:w-auto sm:max-w-none lg:h-[90svh]"
               style={{ animationDelay: '200ms' }}
             />
         </div>
