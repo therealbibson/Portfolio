@@ -25,7 +25,7 @@ export default function Hero({ onOpenContact, onOpenResume }: HeroProps) {
     >
       <div className="relative mx-auto flex h-svh min-h-[620px] max-w-[1500px] flex-col px-5 sm:px-10 lg:px-16">
         {/* Eyebrow row */}
-        <div className="fade-in relative z-30 pt-20 text-center sm:pt-28">
+        <div className="fade-in relative z-30 pt-20 text-left sm:pt-28">
           <p className="eyebrow text-cream/85">{PERSONAL_INFO.title}</p>
         </div>
 
@@ -45,20 +45,11 @@ export default function Hero({ onOpenContact, onOpenResume }: HeroProps) {
               alt={`Portrait of ${PERSONAL_INFO.name}`}
               fetchPriority="high"
               decoding="async"
-              className="fade-in h-auto w-[84vw] max-w-[400px] object-contain object-bottom sm:h-[84svh] sm:w-auto sm:max-w-none lg:h-[90svh]"
+              className="fade-in h-auto w-[92vw] max-w-[440px] object-contain object-bottom sm:h-[84svh] sm:w-auto sm:max-w-none lg:h-[90svh]"
               style={{ animationDelay: '200ms' }}
             />
         </div>
 
-        {/* Bottom fade so the headline sits cleanly */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 bottom-0 z-[15] h-[42%]"
-          style={{
-            background:
-              'linear-gradient(0deg, rgba(5,30,31,0.97) 0%, rgba(5,30,31,0.80) 36%, rgba(5,30,31,0) 100%)',
-          }}
-        />
 
         {/* Headline + actions, centred at the foot of the hero */}
         <div className="relative z-20 mt-auto pb-6 text-center sm:pb-10">
